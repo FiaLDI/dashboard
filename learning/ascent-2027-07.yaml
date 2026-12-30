@@ -1,0 +1,543 @@
+demo: false
+tasks:
+- key: DEV-162
+  title: Определить, что считать успешной покупкой
+  plannedOn: '2027-07-01'
+  estimateMinutes: 60
+  status: planned
+  type: design
+  description: Во время июньской распродажи API мог принять заказ быстрее, чем покупатель получил результат. Выбери
+    показатели для каталога и полного пути заказа. Различи бизнес-отказ, техническую ошибку и зависшую операцию.
+  acceptanceCriteria: Для каждого SLI запиши источник, единицы, окно, критерий успеха, числитель и знаменатель.
+    Покажи, как учитываются повторы, заказы на границе окна и отсутствие трафика.
+  primarySkill: SRE, Incident Management и Disaster Recovery
+  extraSkills:
+  - Observability и Distributed Tracing
+  - Performance Testing и Capacity Planning
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-163
+  title: Согласовать цели надёжности и бюджет ошибок
+  plannedOn: '2027-07-03'
+  estimateMinutes: 60
+  status: planned
+  type: theory
+  description: На июньских данных предложи SLO и объясни отличие от внешнего SLA. Определи, когда команда откладывает
+    релиз ради стабилизации. Если данных мало, явно выдели учебную выборку.
+  acceptanceCriteria: Для двух показателей вычисли допустимый объём ошибок, фактический расход и остаток бюджета.
+    Приведи одно решение о релизе и обоснуй его. Не выдавай результаты короткого теста за статистику месяца.
+  primarySkill: SRE, Incident Management и Disaster Recovery
+  extraSkills:
+  - System Design
+  - Observability и Distributed Tracing
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-164
+  title: Подготовить изолированный стенд для отказов
+  plannedOn: '2027-07-03'
+  estimateMinutes: 30
+  status: planned
+  type: design
+  description: Выбери собственный учебный кластер или локальное окружение и синтетические данные. Проверь доступные
+    ресурсы, возможность вернуться к исходному состоянию и независимый способ остановить опыт.
+  acceptanceCriteria: Зафиксируй контекст, границы стенда, контрольную покупку, условия остановки и порядок возврата.
+    Исключи боевые данные, реальные платежи и общие сервисы.
+  primarySkill: Kubernetes Administration
+  extraSkills:
+  - SRE, Incident Management и Disaster Recovery
+  - Управление доступом и безопасностью
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-165
+  title: Проверить SLO на спорных примерах
+  plannedOn: '2027-07-04'
+  estimateMinutes: 30
+  status: planned
+  type: review
+  description: Разбери отказ оплаты, повторную доставку, опоздавшее подтверждение и покупку без финального статуса.
+    Пересчитай показатели вручную.
+  acceptanceCriteria: Сопоставь классификацию каждого случая с правилами расчёта. Уточни спорные формулировки
+    до настройки мониторинга.
+  primarySkill: SRE, Incident Management и Disaster Recovery
+  extraSkills:
+  - Observability и Distributed Tracing
+  - Согласованность распределённых данных
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-166
+  title: Подключить метрики маркетплейса к Prometheus
+  plannedOn: '2027-07-06'
+  estimateMinutes: 60
+  status: planned
+  type: practice
+  description: Проведи инвентаризацию июньских метрик. Добавь недостающие данные о приёме, завершении, ошибках
+    и длительности покупок. Проверь стоимость выбранных меток.
+  acceptanceCriteria: На серии с известным исходом сравни значения запросов Prometheus с фактическим числом операций.
+    Покажи, как заметить пропажу телеметрии и отличить её от нулевого трафика.
+  primarySkill: Observability и Distributed Tracing
+  extraSkills:
+  - SRE, Incident Management и Disaster Recovery
+  - Performance Testing и Capacity Planning
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-167
+  title: Собрать дашборд дежурного в Grafana
+  plannedOn: '2027-07-07'
+  estimateMinutes: 60
+  status: planned
+  type: practice
+  description: Покажи пользовательские показатели рядом с состоянием API, очереди, обработчиков и PostgreSQL.
+    Отметь единицы, интервалы агрегации и цели.
+  acceptanceCriteria: По одному интервалу можно установить масштаб и начало деградации. Показаны обычная нагрузка
+    и известное отклонение. Конфигурация воспроизводится из репозитория.
+  primarySkill: Observability и Distributed Tracing
+  extraSkills:
+  - SRE, Incident Management и Disaster Recovery
+  - RabbitMQ
+  - PostgreSQL и оптимизация запросов
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-168
+  title: Свести журналы сервисов в Loki
+  plannedOn: '2027-07-08'
+  estimateMinutes: 60
+  status: planned
+  type: practice
+  description: Собери структурированные события API и обработчика в одном месте. Определи, как находить конкретный
+    заказ, различать попытки обработки и исключать секреты из журналов.
+  acceptanceCriteria: По контрольной покупке восстанови последовательность событий двух компонентов. Покажи повторную
+    попытку. Проверь на искусственной метке отсутствие чувствительных полей, зафиксируй срок хранения.
+  primarySkill: Observability и Distributed Tracing
+  extraSkills:
+  - Управление доступом и безопасностью
+  - Гарантии доставки и идемпотентность
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-169
+  title: Проследить заказ через RabbitMQ с OpenTelemetry
+  plannedOn: '2027-07-10'
+  estimateMinutes: 90
+  status: planned
+  type: practice
+  description: Инструментируй путь от HTTP-запроса через публикацию до фоновой обработки. Выбери хранилище трассировок.
+    Проверь связь операций при повторной доставке.
+  acceptanceCriteria: Для обычной и повторной обработки видны связанные операции API и воркера. Покажи, где потрачено
+    время, и перейди от трассировки к соответствующим журналам. Укажи пробелы в наблюдении.
+  primarySkill: Observability и Distributed Tracing
+  extraSkills:
+  - RabbitMQ
+  - Event-Driven Architecture
+  - Гарантии доставки и идемпотентность
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-170
+  title: Сформулировать правило оповещения дежурного
+  plannedOn: '2027-07-10'
+  estimateMinutes: 30
+  status: planned
+  type: design
+  description: Выбери один пользовательский симптом. Определи порог, окно, условия срабатывания и восстановления.
+    Укажи первое действие дежурного.
+  acceptanceCriteria: Правило содержит источник данных, условия начала и завершения инцидента и ссылку на дашборд.
+    Обоснована реакция на малый трафик и отсутствие данных.
+  primarySkill: SRE, Incident Management и Disaster Recovery
+  extraSkills:
+  - Observability и Distributed Tracing
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-171
+  title: Сверить алерт с графиком и фактами
+  plannedOn: '2027-07-11'
+  estimateMinutes: 60
+  status: planned
+  type: experiment
+  description: На имитаторе платежей воспроизведи контролируемую задержку и восстановление. Сравни значение в
+    локальном тестовом оповещении с графиком в тот же момент.
+  acceptanceCriteria: Запиши момент вычисления, выражение, фильтры, окно, единицы и числовой результат. Объясни
+    совпадение или расхождение. Подтверди снятие алерта и измерь время обнаружения.
+  primarySkill: Observability и Distributed Tracing
+  extraSkills:
+  - SRE, Incident Management и Disaster Recovery
+  - Паттерны отказоустойчивости
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-172
+  title: Задать цели восстановления PostgreSQL
+  plannedOn: '2027-07-13'
+  estimateMinutes: 60
+  status: planned
+  type: design
+  description: Определи допустимые время простоя и потерю данных для учебного магазина. Сравни потерю узла и ошибочное
+    изменение данных. Выбери подходы к репликации, резервированию и проверке восстановления.
+  acceptanceCriteria: Для обоих сценариев определены RPO, RTO, точки начала и конца замера и признаки корректного
+    восстановления. Отдельно укажи, какие компоненты не покрыты копией PostgreSQL.
+  primarySkill: Репликация и восстановление данных
+  extraSkills:
+  - SRE, Incident Management и Disaster Recovery
+  - Согласованность распределённых данных
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-173
+  title: Подготовить реплику на отдельной копии данных
+  plannedOn: '2027-07-14'
+  estimateMinutes: 60
+  status: planned
+  type: practice
+  description: Настрой репликацию тестовой БД. Подготовь последовательность контрольных записей с известным порядком
+    и временем фиксации.
+  acceptanceCriteria: Покажи роли экземпляров, прохождение изменений и способ наблюдения за отставанием. Исходная
+    БД маркетплейса и её хранилище не затронуты.
+  primarySkill: Репликация и восстановление данных
+  extraSkills:
+  - PostgreSQL и оптимизация запросов
+  - Observability и Distributed Tracing
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-174
+  title: Исследовать отставание реплики
+  plannedOn: '2027-07-15'
+  estimateMinutes: 60
+  status: planned
+  type: experiment
+  description: На изолированной копии временно задержи применение изменений и продолжай тестовые покупки. Установи,
+    что увидит читатель на каждом экземпляре. Верни нормальную работу.
+  acceptanceCriteria: Измерь отставание и время до выравнивания. Назови операции, для которых устаревшие данные
+    неприемлемы. Подтверди совпадение контрольных записей после восстановления.
+  primarySkill: Репликация и восстановление данных
+  extraSkills:
+  - Согласованность распределённых данных
+  - Observability и Distributed Tracing
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-175
+  title: Подготовить резервную копию и контрольный набор
+  plannedOn: '2027-07-17'
+  estimateMinutes: 60
+  status: planned
+  type: practice
+  description: Сохрани резервную копию синтетических данных отдельно от исходного экземпляра. Подготовь перечень
+    заказов, платежей и остатков для проверки. Добавь контрольные записи после точки копирования.
+  acceptanceCriteria: Известны время и состав копии. Определены порядок доступа, срок хранения и процедура восстановления
+    в новый экземпляр. Копии, учётные данные и закрытые ключи исключены из Git.
+  primarySkill: Репликация и восстановление данных
+  extraSkills:
+  - Управление доступом и безопасностью
+  - SRE, Incident Management и Disaster Recovery
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-176
+  title: Восстановить магазин в отдельном окружении
+  plannedOn: '2027-07-17'
+  estimateMinutes: 60
+  status: planned
+  type: experiment
+  description: Восстанови данные в пустой тестовый экземпляр. Подключи изолированную копию приложения, проверь
+    старые заказы и проведи новую покупку.
+  acceptanceCriteria: Сверь контрольный набор и операции после копирования. Отметь последнюю восстановленную запись,
+    фактическое время до успешной покупки и отклонения от RPO и RTO. Сохрани протокол.
+  primarySkill: Репликация и восстановление данных
+  extraSkills:
+  - SRE, Incident Management и Disaster Recovery
+  - Интеграционное и контрактное тестирование
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-177
+  title: Проверить переключение при потере основного экземпляра
+  plannedOn: '2027-07-18'
+  estimateMinutes: 60
+  status: planned
+  type: experiment
+  description: На отдельной паре тестовых экземпляров смоделируй недоступность источника. До переключения исключи
+    одновременную запись в два экземпляра. Проверь путь подключения приложения, сохранность заказов и безопасный
+    возврат к штатной схеме.
+  acceptanceCriteria: Укажи ручные и автоматические шаги. Подтверди единственный доступный для записи экземпляр,
+    сверь потерянные или повторные операции и измерь время восстановления. Опиши границы доказанной высокой доступности.
+  primarySkill: Репликация и восстановление данных
+  extraSkills:
+  - Паттерны отказоустойчивости
+  - SRE, Incident Management и Disaster Recovery
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-178
+  title: Подготовить план испытаний отказоустойчивости
+  plannedOn: '2027-07-20'
+  estimateMinutes: 60
+  status: planned
+  type: design
+  description: Выбери два обратимых отказа для учебного стенда. Для каждого запиши гипотезу, ожидаемое влияние
+    на покупателей, область воздействия, условия остановки и возврата.
+  acceptanceCriteria: До начала зафиксированы нормальные значения SLI и контрольные заказы. Для каждого опыта
+    предусмотрены аварийное завершение и проверка восстановления. Меняй один фактор за раз.
+  primarySkill: SRE, Incident Management и Disaster Recovery
+  extraSkills:
+  - Паттерны отказоустойчивости
+  - Kubernetes Administration
+  - Observability и Distributed Tracing
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-179
+  title: Проверить доступность при выводе рабочего узла
+  plannedOn: '2027-07-21'
+  estimateMinutes: 60
+  status: planned
+  type: experiment
+  description: На собственном учебном стенде проверь, что останется доступно при плановом выводе рабочего узла.
+    Если второго рабочего узла нет, используй временный локальный кластер или ограничь опыт одним экземпляром
+    сервиса и обозначь ограничение.
+  acceptanceCriteria: Составь хронологию размещения и готовности экземпляров, ошибок и восстановления. Покажи,
+    хватило ли оставшихся ресурсов. Раздели выводы о плановом обслуживании и внезапном отказе.
+  primarySkill: Kubernetes Administration
+  extraSkills:
+  - SRE, Incident Management и Disaster Recovery
+  - Performance Testing и Capacity Planning
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-180
+  title: Проверить деградацию при недоступности зависимости
+  plannedOn: '2027-07-22'
+  estimateMinutes: 60
+  status: planned
+  type: experiment
+  description: Временно сделай одну выбранную зависимость недоступной в пределах стенда. Сравни поведение каталога,
+    покупки и фоновой обработки. Восстанови связь.
+  acceptanceCriteria: Измерь длительность влияния и число затронутых заказов. Установи, какие функции остались
+    доступными. Сопоставь показатели до и после, проверь отсутствие необъяснимых потерь и дублей.
+  primarySkill: Паттерны отказоустойчивости
+  extraSkills:
+  - SRE, Incident Management и Disaster Recovery
+  - RabbitMQ
+  - Гарантии доставки и идемпотентность
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-181
+  title: Подготовить инструкцию дежурного
+  plannedOn: '2027-07-24'
+  estimateMinutes: 60
+  status: planned
+  type: practice
+  description: По материалам опытов опиши действия при росте задержек заказов. Включи запросы к метрикам и логам,
+    переход к трассировке, варианты восстановления и критерии эскалации.
+  acceptanceCriteria: По инструкции можно подтвердить влияние, сузить область поиска, выполнить обратимое действие
+    и убедиться в восстановлении. Есть шаблон краткого сообщения о ходе инцидента.
+  primarySkill: SRE, Incident Management и Disaster Recovery
+  extraSkills:
+  - Observability и Distributed Tracing
+  - Архитектурная документация и ADR
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-182
+  title: Найти причину задержки по телеметрии
+  plannedOn: '2027-07-24'
+  estimateMinutes: 60
+  status: planned
+  type: experiment
+  description: Повтори один из опытов и исследуй выбранный временной интервал только по сохранённым метрикам,
+    журналам и трассировкам. Затем сверь вывод с журналом эксперимента.
+  acceptanceCriteria: Покажи цепочку доказательств от симптома до компонента и отвергни альтернативную гипотезу.
+    Если данных недостаточно, укажи конкретный пробел и добавь измерение.
+  primarySkill: Observability и Distributed Tracing
+  extraSkills:
+  - SRE, Incident Management и Disaster Recovery
+  - RabbitMQ
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-183
+  title: Оценить влияние отказов на бюджет ошибок
+  plannedOn: '2027-07-25'
+  estimateMinutes: 60
+  status: planned
+  type: review
+  description: Подведи итоги опытов недели. Раздели учебные прогоны и обычные наблюдения. Рассчитай расход бюджета
+    для выбранного окна и предложи решение о следующем релизе.
+  acceptanceCriteria: Есть воспроизводимый расчёт, перечень допущений и решение с критериями пересмотра. Отдельно
+    укажи риски, не проверенные на стенде.
+  primarySkill: SRE, Incident Management и Disaster Recovery
+  extraSkills:
+  - Observability и Distributed Tracing
+  - System Design
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-184
+  title: Составить план Disaster Recovery для маркетплейса
+  plannedOn: '2027-07-27'
+  estimateMinutes: 60
+  status: planned
+  type: design
+  description: Разбери потерю учебного окружения целиком. Определи порядок восстановления инфраструктуры, доступа,
+    данных, брокера и приложения. Учти операции, которые были приняты, но ещё не завершились.
+  acceptanceCriteria: Составь карту зависимостей, список доступных резервных материалов и контрольных точек. Укажи,
+    где восстановление проверено на практике, а где остаётся гипотезой.
+  primarySkill: SRE, Incident Management и Disaster Recovery
+  extraSkills:
+  - Репликация и восстановление данных
+  - RabbitMQ
+  - Infrastructure as Code — Terraform, Ansible
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-185
+  title: Отрепетировать восстановление критического пути
+  plannedOn: '2027-07-28'
+  estimateMinutes: 60
+  status: planned
+  type: experiment
+  description: Считай основной стенд недоступным. В отдельном окружении по инструкции подними минимальный путь
+    покупки из заранее подготовленных артефактов. Основной стенд оставь нетронутым.
+  acceptanceCriteria: Зафиксируй фактическое время до успешной покупки и результат сверки ранее принятых заказов.
+    Перечисли ручные шаги и внешние зависимости. Если час истёк, отметь последнюю успешную точку и блокеры.
+  primarySkill: SRE, Incident Management и Disaster Recovery
+  extraSkills:
+  - Репликация и восстановление данных
+  - Infrastructure as Code — Terraform, Ansible
+  - Согласованность распределённых данных
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-186
+  title: Провести учебный инцидент от алерта до восстановления
+  plannedOn: '2027-07-29'
+  estimateMinutes: 60
+  status: planned
+  type: experiment
+  description: Воспроизведи один из подготовленных обратимых отказов. Пройди цикл дежурства от обнаружения и оценки
+    влияния до восстановления и проверки бизнес-операций. Веди хронологию по часам стенда.
+  acceptanceCriteria: Отмечены начало, обнаружение, подтверждение, действия и восстановление. Измерены задержка
+    обнаружения и длительность влияния. Установлена судьба затронутых заказов. Стенд возвращён в исходное состояние.
+  primarySkill: SRE, Incident Management и Disaster Recovery
+  extraSkills:
+  - Observability и Distributed Tracing
+  - Паттерны отказоустойчивости
+  - Kubernetes Administration
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-187
+  title: Написать отчёт об инциденте
+  plannedOn: '2027-07-31'
+  estimateMinutes: 60
+  status: planned
+  type: review
+  description: На основе учебного инцидента составь краткий postmortem. Раздели факты и гипотезы, укажи часовой
+    пояс, влияние, основную причину и сопутствующие факторы.
+  acceptanceCriteria: Приложи хронологию, ссылки на доказательства и минимум две корректирующие меры с приоритетом,
+    сроком и проверкой. Укажи, что ограничило скорость обнаружения или восстановления.
+  primarySkill: Архитектурная документация и ADR
+  extraSkills:
+  - SRE, Incident Management и Disaster Recovery
+  - Observability и Distributed Tracing
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-188
+  title: Проверить исправление и защитить результаты июля
+  plannedOn: '2027-07-31'
+  estimateMinutes: 60
+  status: planned
+  type: review
+  description: Внеси одно небольшое улучшение по итогам отчёта. Повтори исходный сценарий в тех же условиях. Собери
+    материалы для защиты и выбери измеримое ограничение для оптимизации в августе.
+  acceptanceCriteria: Сравни до и после хотя бы один показатель. Объясни расхождения, остаточный риск и границы
+    переносимости результатов. Обнови инструкцию. Оцени только фактически продемонстрированные навыки.
+  primarySkill: SRE, Incident Management и Disaster Recovery
+  extraSkills:
+  - Архитектурная документация и ADR
+  - Observability и Distributed Tracing
+  - Performance Testing и Capacity Planning
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+assessments:
+- assessedOn: '2027-07-04'
+  kind: question
+  cadence: adhoc
+  prompt: При каких условиях API выполнит свою цель доступности, а покупатели столкнутся с проблемой? Подкрепи
+    ответ расчётом.
+  outcome: ''
+  evidence: ''
+  taskKey: DEV-165
+  results: []
+- assessedOn: '2027-07-11'
+  kind: question
+  cadence: adhoc
+  prompt: Дежурный видит число в алерте выше пика на дашборде. Как проверишь, что оба значения относятся к одной
+    и той же выборке?
+  outcome: ''
+  evidence: ''
+  taskKey: DEV-171
+  results: []
+- assessedOn: '2027-07-18'
+  kind: question
+  cadence: adhoc
+  prompt: Как различаются последствия потери узла и ошибочного изменения данных? Сопоставь результаты переключения
+    и восстановления из копии.
+  outcome: ''
+  evidence: ''
+  taskKey: DEV-177
+  results: []
+- assessedOn: '2027-07-25'
+  kind: question
+  cadence: adhoc
+  prompt: Какое решение о выпуске примешь при восстановившихся метриках и почти исчерпанном бюджете ошибок? Обоснуй
+    его на своих данных.
+  outcome: ''
+  evidence: ''
+  taskKey: DEV-183
+  results: []
+- assessedOn: '2027-07-29'
+  kind: experiment
+  cadence: monthly
+  prompt: Продемонстрируй расследование по наблюдениям и объясни, чем подтверждено восстановление обслуживания
+    покупателей.
+  outcome: ''
+  evidence: ''
+  taskKey: DEV-186
+  results: []

@@ -1,0 +1,549 @@
+demo: false
+tasks:
+- key: DEV-136
+  title: Определить требования к июньской распродаже
+  plannedOn: '2027-06-01'
+  estimateMinutes: 60
+  status: planned
+  type: design
+  description: Заказчик ожидает кратковременный рост потока покупок в пять раз относительно обычного часа. Каталог
+    должен оставаться доступным, а принятые заказы — завершаться в предсказуемый срок. Выбери измеримый базовый
+    поток и обоснуй его на данных своего стенда.
+  acceptanceCriteria: Зафиксируй профиль чтения и покупок, длительность пика, допустимые p95, долю ошибок и срок
+    завершения заказов. Отдельно укажи границы опыта, при которых остановишь тест. Используй только собственный
+    учебный стенд, тестовые данные и имитатор платежей.
+  primarySkill: System Design
+  extraSkills:
+  - Performance Testing и Capacity Planning
+  - SRE, Incident Management и Disaster Recovery
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-137
+  title: Подготовить воспроизводимый сценарий нагрузки
+  plannedOn: '2027-06-02'
+  estimateMinutes: 60
+  status: planned
+  type: practice
+  description: Выбери инструмент для нагрузочного тестирования. Подготовь просмотр каталога и оформление покупок
+    с различимыми заказами. Предусмотри достаточный запас тестовых товаров и возврат к исходным данным.
+  acceptanceCriteria: Из репозитория запускается короткий проверочный прогон. Зафиксированы версия приложения,
+    параметры, объём данных и фактическая интенсивность. Ожидаемые бизнес-отказы учитываются отдельно от технических
+    ошибок.
+  primarySkill: Performance Testing и Capacity Planning
+  extraSkills:
+  - Интеграционное и контрактное тестирование
+  - Асинхронность и конкурентность
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-138
+  title: Связать запросы с результатами обработки
+  plannedOn: '2027-06-03'
+  estimateMinutes: 60
+  status: planned
+  type: practice
+  description: Определи, какие измерения покажут задержку между принятием и завершением заказа. Собери минимум
+    данных по API, потребителям, RabbitMQ, БД и узлам для сравнения прогонов.
+  acceptanceCriteria: На одном временном интервале видны входящий поток, задержки, ошибки, завершённые покупки,
+    очередь и расход ресурсов. Для одной операции показаны время ответа API и полное время выполнения.
+  primarySkill: Observability и Distributed Tracing
+  extraSkills:
+  - Performance Testing и Capacity Planning
+  - RabbitMQ
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-139
+  title: Измерить базовую производительность без автомасштабирования
+  plannedOn: '2027-06-05'
+  estimateMinutes: 60
+  status: planned
+  type: experiment
+  description: На апрельском кластере зафиксируй число реплик. После прогрева повтори обычную нагрузку дважды
+    из сопоставимого исходного состояния.
+  acceptanceCriteria: Сохрани команды и результаты обоих прогонов. Укажи p50, p95, p99, объём выборки, успешные
+    заказы в минуту и разброс. Проверь, что генератор выдержал заданный темп.
+  primarySkill: Performance Testing и Capacity Planning
+  extraSkills:
+  - Observability и Distributed Tracing
+  - Kubernetes Administration
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-140
+  title: Найти первую границу пропускной способности
+  plannedOn: '2027-06-05'
+  estimateMinutes: 60
+  status: planned
+  type: experiment
+  description: Ступенчато увеличивай поток до первого нарушения целевого показателя или заранее выбранного предела.
+    После снижения нагрузки дождись стабилизации.
+  acceptanceCriteria: Покажи последнюю устойчивую ступень и первую проблемную. Если предела не достиг, зафиксируй
+    только проверенную нижнюю границу. Свяжи наблюдения с одной проверяемой гипотезой.
+  primarySkill: Performance Testing и Capacity Planning
+  extraSkills:
+  - Observability и Distributed Tracing
+  - SRE, Incident Management и Disaster Recovery
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-141
+  title: Проверить гипотезу об узком месте
+  plannedOn: '2027-06-06'
+  estimateMinutes: 60
+  status: planned
+  type: review
+  description: Измени один фактор и повтори контрольную ступень. Сравни прогноз с результатом и верни стенд к
+    опорной конфигурации.
+  acceptanceCriteria: Есть таблица до и после, вывод о гипотезе и ограничения эксперимента. Назови минимум одно
+    альтернативное объяснение.
+  primarySkill: Performance Testing и Capacity Planning
+  extraSkills:
+  - System Design
+  - Observability и Distributed Tracing
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-142
+  title: Разобрать Requests, Limits и классы QoS
+  plannedOn: '2027-06-08'
+  estimateMinutes: 60
+  status: planned
+  type: theory
+  description: Сопоставь фактические настройки API и обработчика с их потреблением. Спрогнозируй размещение и
+    поведение каждого при дефиците CPU или памяти.
+  acceptanceCriteria: Для двух компонентов запиши фактический класс QoS, запросы, лимиты и причину выбора новых
+    значений. Отдели ограничения контейнера от нехватки места на узле.
+  primarySkill: Kubernetes Administration
+  extraSkills:
+  - Performance Testing и Capacity Planning
+  - Linux Administration
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-143
+  title: Проверить влияние ресурсных ограничений
+  plannedOn: '2027-06-09'
+  estimateMinutes: 60
+  status: planned
+  type: experiment
+  description: На изолированной копии одного компонента сравни две конфигурации ресурсов при одинаковой нагрузке.
+    Не создавай дефицит памяти на всём узле.
+  acceptanceCriteria: Зафиксируй размещение, потребление, задержки, признаки ограничения CPU и перезапуски. Сравни
+    с прогнозом. Обоснуй параметры для следующего опыта.
+  primarySkill: Kubernetes Administration
+  extraSkills:
+  - Observability и Distributed Tracing
+  - Performance Testing и Capacity Planning
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-144
+  title: Спроектировать горизонтальное масштабирование API
+  plannedOn: '2027-06-10'
+  estimateMinutes: 60
+  status: planned
+  type: design
+  description: Выбери сигнал для HPA и обоснуй минимальное и максимальное число реплик с учётом ресурсов узлов
+    и зависимостей. Определи, когда система должна увеличивать и уменьшать число экземпляров.
+  acceptanceCriteria: До запуска записаны ожидаемая реакция на рост и спад, доступность выбранной метрики, лимит
+    реплик и критерии ухудшения. Определён способ возврата к фиксированной конфигурации.
+  primarySkill: Автоматическое масштабирование — HPA, KEDA
+  extraSkills:
+  - Kubernetes Administration
+  - Performance Testing и Capacity Planning
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-145
+  title: Включить HPA для выбранного сервиса
+  plannedOn: '2027-06-12'
+  estimateMinutes: 60
+  status: planned
+  type: practice
+  description: Внеси изменения через действующий процесс доставки. Проверь, кто управляет количеством реплик при
+    синхронизации через Argo CD.
+  acceptanceCriteria: Контроллер получает метрику. Под нагрузкой видны желаемое и фактическое число реплик. Повторная
+    синхронизация приложения не отменяет масштабирование.
+  primarySkill: Автоматическое масштабирование — HPA, KEDA
+  extraSkills:
+  - CI/CD, Helm и GitOps
+  - Observability и Distributed Tracing
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-146
+  title: Сравнить HPA с фиксированным числом реплик
+  plannedOn: '2027-06-12'
+  estimateMinutes: 60
+  status: planned
+  type: experiment
+  description: Повтори профиль первой недели, включая спад. Сравни время обнаружения нагрузки, готовность дополнительных
+    экземпляров и возврат к исходному уровню.
+  acceptanceCriteria: Построй временную шкалу от роста потока до готовности реплик. Сравни p95, ошибки и потребление
+    с базовым запуском. Объясни, удалось ли выполнить требования распродажи.
+  primarySkill: Автоматическое масштабирование — HPA, KEDA
+  extraSkills:
+  - Performance Testing и Capacity Planning
+  - Kubernetes Administration
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-147
+  title: Оценить рекомендации VPA
+  plannedOn: '2027-06-13'
+  estimateMinutes: 60
+  status: planned
+  type: experiment
+  description: Исследуй VPA на отдельной тестовой нагрузке в режиме рекомендаций. Сопоставь рекомендации с ручным
+    выбором ресурсов. Если наблюдений недостаточно, зафиксируй это и повтори замер на следующей неделе.
+  acceptanceCriteria: Покажи фактический режим VPA, период наблюдений и доступные рекомендации. Обоснуй, как проверишь
+    совместимость с HPA и какие параметры пока оставишь без изменений.
+  primarySkill: Автоматическое масштабирование — HPA, KEDA
+  extraSkills:
+  - Kubernetes Administration
+  - Performance Testing и Capacity Planning
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-148
+  title: Измерить производительность одного потребителя RabbitMQ
+  plannedOn: '2027-06-15'
+  estimateMinutes: 60
+  status: planned
+  type: experiment
+  description: Зафиксируй число обработчиков. Создай контролируемый поток задач и понаблюдай за очередью после
+    прекращения публикации. Если VPA ещё собирал данные, сними повторный замер.
+  acceptanceCriteria: Запиши скорость поступления и завершения, количество ожидающих и выданных сообщений, повторные
+    доставки и время обработки. Рассчитай ожидаемый срок разбора накопившейся очереди и сравни с фактом.
+  primarySkill: RabbitMQ
+  extraSkills:
+  - Retry, DLQ и Backpressure
+  - Observability и Distributed Tracing
+  - Performance Testing и Capacity Planning
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-149
+  title: Выбрать правила масштабирования потребителей через KEDA
+  plannedOn: '2027-06-16'
+  estimateMinutes: 60
+  status: planned
+  type: design
+  description: Для обработчика заказа определи целевое время ожидания, сигнал масштабирования и пределы параллелизма.
+    Учти ограничения PostgreSQL, брокера и внешнего платёжного сервиса.
+  acceptanceCriteria: Покажи расчёт диапазона реплик и прогноз для обычного потока, пика и пустой очереди. Определи,
+    кто управляет числом реплик и как проверишь отсутствие конфликтов.
+  primarySkill: Автоматическое масштабирование — HPA, KEDA
+  extraSkills:
+  - RabbitMQ
+  - Асинхронность и конкурентность
+  - Performance Testing и Capacity Planning
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-150
+  title: Подключить KEDA к тестовой очереди
+  plannedOn: '2027-06-17'
+  estimateMinutes: 60
+  status: planned
+  type: practice
+  description: Разверни выбранную конфигурацию на стенде. Сохрани подход к управлению секретами из апреля и мая.
+    Проверь доступ контроллера к метрике и восстановление исходной конфигурации.
+  acceptanceCriteria: На тестовом потоке видна реакция обработчиков. В Git и отчёте отсутствуют открытые учётные
+    данные. Подготовлена повторяемая команда проверки и процедура отката.
+  primarySkill: Автоматическое масштабирование — HPA, KEDA
+  extraSkills:
+  - Управление доступом и безопасностью
+  - CI/CD, Helm и GitOps
+  - RabbitMQ
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-151
+  title: Повторить мартовский всплеск с KEDA
+  plannedOn: '2027-06-19'
+  estimateMinutes: 60
+  status: planned
+  type: experiment
+  description: Сравни фиксированное число потребителей и KEDA на одинаковом профиле. Ориентир — 10 000 сообщений
+    за минуту. Если это превышает безопасный предел стенда, одинаково уменьши объём обоих прогонов и запиши причину.
+  acceptanceCriteria: Сравни максимум очереди, задержку запуска, время разбора и число завершённых операций. Проверь
+    повторные эффекты и потерянные задачи. Укажи отличия условий от мартовского опыта.
+  primarySkill: Автоматическое масштабирование — HPA, KEDA
+  extraSkills:
+  - Гарантии доставки и идемпотентность
+  - Retry, DLQ и Backpressure
+  - Performance Testing и Capacity Planning
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-152
+  title: Проверить пределы масштабирования при медленной зависимости
+  plannedOn: '2027-06-19'
+  estimateMinutes: 60
+  status: planned
+  type: experiment
+  description: На имитаторе платежей воспроизведи контролируемое замедление. Сравни два допустимых уровня параллелизма
+    при одинаковом потоке, затем восстанови обычную скорость.
+  acceptanceCriteria: Покажи, как меняются скорость завершения, длительность ожидания, повторы и нагрузка на зависимость.
+    Установи границу, после которой увеличение числа обработчиков малоэффективно, либо укажи предел проверенного
+    диапазона.
+  primarySkill: Retry, DLQ и Backpressure
+  extraSkills:
+  - Паттерны отказоустойчивости
+  - RabbitMQ
+  - Автоматическое масштабирование — HPA, KEDA
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-153
+  title: Рассчитать необходимую ёмкость системы
+  plannedOn: '2027-06-20'
+  estimateMinutes: 60
+  status: planned
+  type: review
+  description: Используй результаты трёх недель. Рассчитай ресурсы для обычной нагрузки, пятикратного пика и временной
+    потери части мощности. Выбери запас и обоснуй допущения.
+  acceptanceCriteria: Представь расчёты по API, потребителям, узлам и соединениям БД. Для каждого сценария назови
+    ограничивающий ресурс и отдели измеренные значения от экстраполяции.
+  primarySkill: Performance Testing и Capacity Planning
+  extraSkills:
+  - System Design
+  - Kubernetes Administration
+  - Автоматическое масштабирование — HPA, KEDA
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-154
+  title: Подготовить сравнение VPS и Managed Kubernetes
+  plannedOn: '2027-06-22'
+  estimateMinutes: 60
+  status: planned
+  type: design
+  description: Зафиксируй общий выпуск, тестовые данные, настройки и профиль нагрузки. Сверь лимит расходов с
+    майским отчётом и выбери окно эксперимента. Не создавай платные ресурсы до проверки бюджета.
+  acceptanceCriteria: Описаны сопоставимые параметры, отличия оборудования и способ учёта затрат. Если второй
+    стенд недоступен, используй майские наблюдения и пометь непроверенные показатели. Не выдавай расчёт за замер.
+  primarySkill: Performance Testing и Capacity Planning
+  extraSkills:
+  - System Design
+  - Infrastructure as Code — Terraform, Ansible
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-155
+  title: Подготовить облачное окружение для короткого опыта
+  plannedOn: '2027-06-23'
+  estimateMinutes: 60
+  status: planned
+  type: practice
+  description: Проверь майский Terraform-проект и план изменений. При наличии доступного бюджета воссоздай изолированный
+    стенд на время сравнения. Иначе проверь воспроизводимость конфигурации без применения и подготовь расчётный
+    сценарий.
+  acceptanceCriteria: Статус проверки понятен — работающий стенд либо только план. Для созданных объектов указаны
+    стоимость, срок и способ удаления. Апрельские VPS не затронуты.
+  primarySkill: Infrastructure as Code — Terraform, Ansible
+  extraSkills:
+  - Kubernetes Administration
+  - CI/CD, Helm и GitOps
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-156
+  title: Сопоставить результаты двух вариантов размещения
+  plannedOn: '2027-06-24'
+  estimateMinutes: 60
+  status: planned
+  type: experiment
+  description: Повтори контрольный профиль на доступных стендах. Сравни сервисы и инфраструктуру при одинаковой
+    версии приложения. После замеров сразу освободи созданные для теста временные ресурсы и проверь остаточные
+    начисления.
+  acceptanceCriteria: Есть таблица задержек, выполненных покупок, ошибок и расхода ресурсов с источником каждого
+    значения. Отметь несопоставимые или отсутствующие данные. Если облако не запускалось, зафиксируй ограничение
+    сравнения.
+  primarySkill: Performance Testing и Capacity Planning
+  extraSkills:
+  - Kubernetes Administration
+  - Infrastructure as Code — Terraform, Ansible
+  - Observability и Distributed Tracing
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-157
+  title: Рассчитать полную стоимость владения
+  plannedOn: '2027-06-26'
+  estimateMinutes: 60
+  status: planned
+  type: design
+  description: Сравни VPS и управляемый кластер для одного профиля спроса на горизонте месяца и года. Учитывай
+    вычисления, хранение, трафик, балансировку, время администрирования и разовые расходы на переход.
+  acceptanceCriteria: Представь формулы, валюту, дату тарифов, допущения и стоимость тысячи успешно завершённых
+    заказов. Покажи, как меняется выбор при росте спроса или стоимости инженерного часа.
+  primarySkill: Performance Testing и Capacity Planning
+  extraSkills:
+  - System Design
+  - Kubernetes Administration
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-158
+  title: Провести генеральную репетицию распродажи
+  plannedOn: '2027-06-26'
+  estimateMinutes: 60
+  status: planned
+  type: experiment
+  description: На собственном стенде воспроизведи июньский сценарий с совместной работой HPA и KEDA. Соблюдай
+    границы остановки. Дай системе завершить принятые покупки после спада.
+  acceptanceCriteria: Сопоставь прогноз и факт по задержкам, ошибкам, очереди и расходу ресурсов. Установи судьбу
+    принятых заказов, проверь дубли и остатки. При досрочной остановке укажи фактическую границу.
+  primarySkill: Performance Testing и Capacity Planning
+  extraSkills:
+  - Автоматическое масштабирование — HPA, KEDA
+  - Observability и Distributed Tracing
+  - Согласованность распределённых данных
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-159
+  title: Защитить стратегию масштабирования
+  plannedOn: '2027-06-27'
+  estimateMinutes: 60
+  status: planned
+  type: review
+  description: Подготовь решение для заказчика о размещении, масштабировании и допустимом объёме продаж. Зафиксируй
+    ограничения и риски для июльской работы над надёжностью.
+  acceptanceCriteria: Есть ADR с альтернативами, стоимостью, безопасным диапазоном нагрузки и условиями пересмотра.
+    Отдельно указано, какие выводы о Managed Kubernetes требуют дополнительного прогона.
+  primarySkill: System Design
+  extraSkills:
+  - Архитектурная документация и ADR
+  - SRE, Incident Management и Disaster Recovery
+  - Performance Testing и Capacity Planning
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-160
+  title: Собрать доказательства за второй квартал
+  plannedOn: '2027-06-29'
+  estimateMinutes: 60
+  status: planned
+  type: review
+  description: Проверь воспроизводимость ключевых результатов апреля, мая и июня. Собери ссылки на PR, схемы,
+    журналы экспериментов, инструкции и расчёты без секретов.
+  acceptanceCriteria: Для каждого месяца укажи одно защищаемое решение, проверенную гипотезу и оставшийся риск.
+    Приложи команды запуска и версии. Уточни список действующих платных ресурсов.
+  primarySkill: Архитектурная документация и ADR
+  extraSkills:
+  - System Design
+  - Kubernetes Administration
+  - Performance Testing и Capacity Planning
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-161
+  title: Пройти второе квартальное техническое интервью
+  plannedOn: '2027-06-30'
+  estimateMinutes: 60
+  status: planned
+  type: review
+  description: Проведи устную защиту с интервьюером без заранее известных вопросов и AI-подсказок при ответах.
+    Используй собственные схемы и замеры. Выдели часть встречи на обратную связь.
+  acceptanceCriteria: По каждой проверенной компетенции запиши доказательства и обратную связь. Обновляй только
+    подтверждённые баллы. Сформулируй приоритеты июля и августа.
+  primarySkill: System Design
+  extraSkills:
+  - Networking, VPN и Firewall
+  - Управление доступом и безопасностью
+  - Kubernetes Administration
+  - Kubernetes Networking и Storage
+  - Infrastructure as Code — Terraform, Ansible
+  - CI/CD, Helm и GitOps
+  - Автоматическое масштабирование — HPA, KEDA
+  - Performance Testing и Capacity Planning
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+assessments:
+- assessedOn: '2027-06-06'
+  kind: question
+  cadence: adhoc
+  prompt: Что ограничило пропускную способность именно твоего стенда? Каким измерением можно опровергнуть твой
+    вывод?
+  outcome: ''
+  evidence: ''
+  taskKey: DEV-141
+  results: []
+- assessedOn: '2027-06-13'
+  kind: question
+  cadence: adhoc
+  prompt: В каких условиях ты увеличишь ресурсы одного экземпляра, а в каких — их количество? Подкрепи ответ результатами
+    опытов.
+  outcome: ''
+  evidence: ''
+  taskKey: DEV-147
+  results: []
+- assessedOn: '2027-06-20'
+  kind: question
+  cadence: adhoc
+  prompt: Почему рост числа потребителей может не ускорить завершение заказов? Какие наблюдения подтверждают твоё
+    решение о пределе параллелизма?
+  outcome: ''
+  evidence: ''
+  taskKey: DEV-153
+  results: []
+- assessedOn: '2027-06-26'
+  kind: experiment
+  cadence: monthly
+  prompt: Продемонстрируй результат распродажи от первого запроса до завершения последнего заказа. Какие требования
+    удалось подтвердить и где системе не хватает мощности?
+  outcome: ''
+  evidence: ''
+  taskKey: DEV-158
+  results: []
+- assessedOn: '2027-06-27'
+  kind: question
+  cadence: adhoc
+  prompt: Какое одно изменение в спросе или стоимости эксплуатации заставит тебя пересмотреть выбор инфраструктуры?
+    Покажи расчёт.
+  outcome: ''
+  evidence: ''
+  taskKey: DEV-159
+  results: []
+- assessedOn: '2027-06-30'
+  kind: question
+  cadence: quarterly
+  prompt: Интервьюер выбирает новые ситуации по апрельскому стенду, автоматизации, управляемой инфраструктуре,
+    масштабированию и экономике системы. Разберите один незнакомый сценарий и обоснуйте решение. Конкретные вопросы
+    задаются на встрече.
+  outcome: ''
+  evidence: ''
+  taskKey: DEV-161
+  results: []

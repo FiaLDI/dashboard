@@ -1,0 +1,286 @@
+[
+  {
+    "id": "column.public.pull_request.githubState",
+    "label": "Add column \"githubState\" to \"pull_request\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "githubState",
+        "table": "pull_request"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"githubState\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "pull_request",
+          "githubState"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"githubState\" on \"pull_request\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"githubState\"",
+        "sql": "ALTER TABLE \"public\".\"pull_request\" ADD COLUMN \"githubState\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"githubState\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "pull_request",
+          "githubState"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"githubState\" on \"pull_request\""
+        }
+      },
+      {
+        "description": "verify column \"githubState\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "pull_request",
+          "githubState",
+          "text"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.pull_request.headRef",
+    "label": "Add column \"headRef\" to \"pull_request\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "headRef",
+        "table": "pull_request"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"headRef\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "pull_request",
+          "headRef"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"headRef\" on \"pull_request\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"headRef\"",
+        "sql": "ALTER TABLE \"public\".\"pull_request\" ADD COLUMN \"headRef\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"headRef\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "pull_request",
+          "headRef"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"headRef\" on \"pull_request\""
+        }
+      },
+      {
+        "description": "verify column \"headRef\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "pull_request",
+          "headRef",
+          "text"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.pull_request.linkSource",
+    "label": "Add column \"linkSource\" to \"pull_request\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "linkSource",
+        "table": "pull_request"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"linkSource\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "pull_request",
+          "linkSource"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"linkSource\" on \"pull_request\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"linkSource\"",
+        "sql": "ALTER TABLE \"public\".\"pull_request\" ADD COLUMN \"linkSource\" text DEFAULT 'manual' NOT NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"linkSource\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "pull_request",
+          "linkSource"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"linkSource\" on \"pull_request\""
+        }
+      },
+      {
+        "description": "verify column \"linkSource\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "pull_request",
+          "linkSource",
+          "text"
+        ]
+      },
+      {
+        "description": "verify column \"linkSource\" is NOT NULL",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "pull_request",
+          "linkSource",
+          "NO"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "checkConstraint.pull_request.pull_request_githubState_check_25229c69",
+    "label": "Add check constraint \"pull_request_githubState_check_25229c69\" on \"pull_request\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "checkConstraint",
+        "name": "pull_request_githubState_check_25229c69",
+        "table": "pull_request"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"pull_request_githubState_check_25229c69\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "pull_request_githubState_check_25229c69",
+          "public",
+          "\"public\".\"pull_request\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"pull_request_githubState_check_25229c69\" on \"pull_request\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add check constraint \"pull_request_githubState_check_25229c69\"",
+        "sql": "ALTER TABLE \"public\".\"pull_request\" ADD CONSTRAINT \"pull_request_githubState_check_25229c69\" CHECK (\"githubState\" IN ('open', 'closed', 'merged'))"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify check constraint \"pull_request_githubState_check_25229c69\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4)) AS \"result\"",
+        "params": [
+          "pull_request_githubState_check_25229c69",
+          "public",
+          "\"public\".\"pull_request\"",
+          "c"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "checkConstraint.pull_request.pull_request_linkSource_check_dd7a9c47",
+    "label": "Add check constraint \"pull_request_linkSource_check_dd7a9c47\" on \"pull_request\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "checkConstraint",
+        "name": "pull_request_linkSource_check_dd7a9c47",
+        "table": "pull_request"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"pull_request_linkSource_check_dd7a9c47\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "pull_request_linkSource_check_dd7a9c47",
+          "public",
+          "\"public\".\"pull_request\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"pull_request_linkSource_check_dd7a9c47\" on \"pull_request\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add check constraint \"pull_request_linkSource_check_dd7a9c47\"",
+        "sql": "ALTER TABLE \"public\".\"pull_request\" ADD CONSTRAINT \"pull_request_linkSource_check_dd7a9c47\" CHECK (\"linkSource\" IN ('manual', 'github'))"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify check constraint \"pull_request_linkSource_check_dd7a9c47\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4)) AS \"result\"",
+        "params": [
+          "pull_request_linkSource_check_dd7a9c47",
+          "public",
+          "\"public\".\"pull_request\"",
+          "c"
+        ]
+      }
+    ]
+  }
+]

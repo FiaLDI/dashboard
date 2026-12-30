@@ -1,0 +1,2058 @@
+[
+  {
+    "id": "schema.public",
+    "label": "Create schema \"public\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres"
+    },
+    "precheck": [],
+    "execute": [
+      {
+        "description": "Create schema \"public\"",
+        "sql": "CREATE SCHEMA IF NOT EXISTS \"public\"",
+        "params": []
+      }
+    ],
+    "postcheck": []
+  },
+  {
+    "id": "table.assessment",
+    "label": "Create table \"assessment\"",
+    "summary": "Creates table \"assessment\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "assessment"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"assessment\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"assessment\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"assessment\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"assessment\"",
+        "sql": "CREATE TABLE \"public\".\"assessment\" (\n  \"assessedOn\" date NOT NULL,\n  \"createdAt\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"evidence\" text DEFAULT '' NOT NULL,\n  \"id\" uuid NOT NULL,\n  \"kind\" text NOT NULL,\n  \"outcome\" text DEFAULT '' NOT NULL,\n  \"prompt\" text NOT NULL,\n  \"taskId\" uuid,\n  PRIMARY KEY (\"id\"),\n  CONSTRAINT \"assessment_kind_check_9b8e1292\" CHECK (\"kind\" IN ('question', 'experiment'))\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"assessment\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"assessment\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"assessment\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.assessment_result",
+    "label": "Create table \"assessment_result\"",
+    "summary": "Creates table \"assessment_result\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "assessment_result"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"assessment_result\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"assessment_result\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"assessment_result\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"assessment_result\"",
+        "sql": "CREATE TABLE \"public\".\"assessment_result\" (\n  \"assessmentId\" uuid NOT NULL,\n  \"id\" uuid NOT NULL,\n  \"score\" int4 NOT NULL,\n  \"skillId\" uuid NOT NULL,\n  PRIMARY KEY (\"id\"),\n  CONSTRAINT \"assessment_result_score_range_dda75186\" CHECK (score >= 1 AND score <= 7)\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"assessment_result\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"assessment_result\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"assessment_result\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.plan",
+    "label": "Create table \"plan\"",
+    "summary": "Creates table \"plan\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "plan"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"plan\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"plan\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"plan\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"plan\"",
+        "sql": "CREATE TABLE \"public\".\"plan\" (\n  \"createdAt\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"endsOn\" date NOT NULL,\n  \"id\" uuid NOT NULL,\n  \"startGrade\" text NOT NULL,\n  \"startsOn\" date NOT NULL,\n  \"targetGrade\" text NOT NULL,\n  \"timeZone\" text DEFAULT 'Europe/Moscow' NOT NULL,\n  \"totalBudgetMinutes\" int4 NOT NULL,\n  \"updatedAt\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  PRIMARY KEY (\"id\"),\n  CONSTRAINT \"plan_budget_non_negative_ff1190ac\" CHECK (\"totalBudgetMinutes\" >= 0),\n  CONSTRAINT \"plan_period_order_269c72b7\" CHECK (\"startsOn\" <= \"endsOn\"),\n  CONSTRAINT \"plan_startGrade_check_73bb9b87\" CHECK (\"startGrade\" IN ('junior', 'junior_plus', 'middle_minus', 'middle', 'middle_plus', 'senior', 'staff')),\n  CONSTRAINT \"plan_targetGrade_check_0f2ab5b2\" CHECK (\"targetGrade\" IN ('junior', 'junior_plus', 'middle_minus', 'middle', 'middle_plus', 'senior', 'staff'))\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"plan\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"plan\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"plan\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.plan_day",
+    "label": "Create table \"plan_day\"",
+    "summary": "Creates table \"plan_day\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "plan_day"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"plan_day\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"plan_day\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"plan_day\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"plan_day\"",
+        "sql": "CREATE TABLE \"public\".\"plan_day\" (\n  \"date\" date NOT NULL,\n  \"id\" uuid NOT NULL,\n  \"planId\" uuid NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"plan_day\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"plan_day\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"plan_day\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.plan_month_budget",
+    "label": "Create table \"plan_month_budget\"",
+    "summary": "Creates table \"plan_month_budget\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "plan_month_budget"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"plan_month_budget\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"plan_month_budget\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"plan_month_budget\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"plan_month_budget\"",
+        "sql": "CREATE TABLE \"public\".\"plan_month_budget\" (\n  \"budgetMinutes\" int4 NOT NULL,\n  \"id\" uuid NOT NULL,\n  \"month\" int4 NOT NULL,\n  \"planId\" uuid NOT NULL,\n  \"year\" int4 NOT NULL,\n  PRIMARY KEY (\"id\"),\n  CONSTRAINT \"plan_month_budget_month_range_f19edd4f\" CHECK (month >= 1 AND month <= 12),\n  CONSTRAINT \"plan_month_budget_non_negative_80207163\" CHECK (\"budgetMinutes\" >= 0)\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"plan_month_budget\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"plan_month_budget\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"plan_month_budget\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.pull_request",
+    "label": "Create table \"pull_request\"",
+    "summary": "Creates table \"pull_request\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "pull_request"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"pull_request\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"pull_request\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"pull_request\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"pull_request\"",
+        "sql": "CREATE TABLE \"public\".\"pull_request\" (\n  \"createdAt\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"id\" uuid NOT NULL,\n  \"number\" int4 NOT NULL,\n  \"owner\" text NOT NULL,\n  \"repo\" text NOT NULL,\n  \"taskId\" uuid NOT NULL,\n  \"title\" text,\n  \"updatedAt\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"url\" text,\n  PRIMARY KEY (\"id\"),\n  CONSTRAINT \"pull_request_number_positive_77f13beb\" CHECK (number > 0)\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"pull_request\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"pull_request\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"pull_request\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.skill",
+    "label": "Create table \"skill\"",
+    "summary": "Creates table \"skill\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "skill"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"skill\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"skill\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"skill\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"skill\"",
+        "sql": "CREATE TABLE \"public\".\"skill\" (\n  \"budgetMinutes\" int4 NOT NULL,\n  \"id\" uuid NOT NULL,\n  \"name\" text NOT NULL,\n  \"planId\" uuid NOT NULL,\n  \"startScore\" int4 NOT NULL,\n  \"targetScore\" int4 NOT NULL,\n  PRIMARY KEY (\"id\"),\n  CONSTRAINT \"skill_budget_non_negative_80207163\" CHECK (\"budgetMinutes\" >= 0),\n  CONSTRAINT \"skill_start_score_range_a9b72042\" CHECK (\"startScore\" >= 1 AND \"startScore\" <= 7),\n  CONSTRAINT \"skill_target_score_range_428b8fe3\" CHECK (\"targetScore\" >= 1 AND \"targetScore\" <= 7)\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"skill\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"skill\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"skill\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.task",
+    "label": "Create table \"task\"",
+    "summary": "Creates table \"task\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "task"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"task\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"task\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"task\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"task\"",
+        "sql": "CREATE TABLE \"public\".\"task\" (\n  \"acceptanceCriteria\" text DEFAULT '' NOT NULL,\n  \"createdAt\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"description\" text DEFAULT '' NOT NULL,\n  \"estimateMinutes\" int4 NOT NULL,\n  \"id\" uuid NOT NULL,\n  \"key\" text NOT NULL,\n  \"notes\" text DEFAULT '' NOT NULL,\n  \"planDayId\" uuid NOT NULL,\n  \"primarySkillId\" uuid,\n  \"result\" text DEFAULT '' NOT NULL,\n  \"status\" text DEFAULT 'planned' NOT NULL,\n  \"title\" text NOT NULL,\n  \"updatedAt\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  PRIMARY KEY (\"id\"),\n  CONSTRAINT \"task_estimate_positive_7449633f\" CHECK (\"estimateMinutes\" > 0),\n  CONSTRAINT \"task_key_format_10631ec4\" CHECK (key ~ '^DEV-[0-9]+$'),\n  CONSTRAINT \"task_status_check_106d8935\" CHECK (\"status\" IN ('planned', 'in_progress', 'done'))\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"task\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"task\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"task\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.task_key_counter",
+    "label": "Create table \"task_key_counter\"",
+    "summary": "Creates table \"task_key_counter\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "task_key_counter"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"task_key_counter\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"task_key_counter\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"task_key_counter\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"task_key_counter\"",
+        "sql": "CREATE TABLE \"public\".\"task_key_counter\" (\n  \"id\" text NOT NULL,\n  \"nextValue\" int4 NOT NULL,\n  PRIMARY KEY (\"id\"),\n  CONSTRAINT \"task_key_counter_positive_bbe83fe1\" CHECK (\"nextValue\" >= 1)\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"task_key_counter\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"task_key_counter\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"task_key_counter\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.task_skill",
+    "label": "Create table \"task_skill\"",
+    "summary": "Creates table \"task_skill\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "task_skill"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"task_skill\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"task_skill\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"task_skill\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"task_skill\"",
+        "sql": "CREATE TABLE \"public\".\"task_skill\" (\n  \"skillId\" uuid NOT NULL,\n  \"taskId\" uuid NOT NULL,\n  PRIMARY KEY (\"taskId\", \"skillId\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"task_skill\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"task_skill\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"task_skill\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.worklog",
+    "label": "Create table \"worklog\"",
+    "summary": "Creates table \"worklog\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "worklog"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"worklog\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"worklog\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"worklog\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"worklog\"",
+        "sql": "CREATE TABLE \"public\".\"worklog\" (\n  \"comment\" text DEFAULT '' NOT NULL,\n  \"createdAt\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"id\" uuid NOT NULL,\n  \"minutes\" int4 NOT NULL,\n  \"taskId\" uuid NOT NULL,\n  \"updatedAt\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"workedOn\" date NOT NULL,\n  PRIMARY KEY (\"id\"),\n  CONSTRAINT \"worklog_minutes_positive_f1e39f32\" CHECK (minutes > 0)\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"worklog\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"worklog\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"worklog\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "unique.assessment_result.assessment_result_assessmentId_skillId_key",
+    "label": "Add unique constraint on \"assessment_result\" (assessmentId, skillId)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "assessment_result_assessmentId_skillId_key",
+        "table": "assessment_result"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"assessment_result_assessmentId_skillId_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "assessment_result_assessmentId_skillId_key",
+          "public",
+          "\"public\".\"assessment_result\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"assessment_result_assessmentId_skillId_key\" on \"assessment_result\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"assessment_result_assessmentId_skillId_key\"",
+        "sql": "ALTER TABLE \"public\".\"assessment_result\" ADD CONSTRAINT \"assessment_result_assessmentId_skillId_key\" UNIQUE (\"assessmentId\", \"skillId\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify unique constraint \"assessment_result_assessmentId_skillId_key\" exists on (assessmentId, skillId)",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb)) AS \"result\"",
+        "params": [
+          "assessment_result_assessmentId_skillId_key",
+          "public",
+          "\"public\".\"assessment_result\"",
+          "u",
+          "[\"assessmentId\",\"skillId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.plan_day.plan_day_planId_date_key",
+    "label": "Add unique constraint on \"plan_day\" (planId, date)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "plan_day_planId_date_key",
+        "table": "plan_day"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"plan_day_planId_date_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "plan_day_planId_date_key",
+          "public",
+          "\"public\".\"plan_day\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"plan_day_planId_date_key\" on \"plan_day\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"plan_day_planId_date_key\"",
+        "sql": "ALTER TABLE \"public\".\"plan_day\" ADD CONSTRAINT \"plan_day_planId_date_key\" UNIQUE (\"planId\", \"date\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify unique constraint \"plan_day_planId_date_key\" exists on (planId, date)",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb)) AS \"result\"",
+        "params": [
+          "plan_day_planId_date_key",
+          "public",
+          "\"public\".\"plan_day\"",
+          "u",
+          "[\"planId\",\"date\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.plan_month_budget.plan_month_budget_planId_year_month_key",
+    "label": "Add unique constraint on \"plan_month_budget\" (planId, year, month)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "plan_month_budget_planId_year_month_key",
+        "table": "plan_month_budget"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"plan_month_budget_planId_year_month_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "plan_month_budget_planId_year_month_key",
+          "public",
+          "\"public\".\"plan_month_budget\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"plan_month_budget_planId_year_month_key\" on \"plan_month_budget\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"plan_month_budget_planId_year_month_key\"",
+        "sql": "ALTER TABLE \"public\".\"plan_month_budget\" ADD CONSTRAINT \"plan_month_budget_planId_year_month_key\" UNIQUE (\"planId\", \"year\", \"month\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify unique constraint \"plan_month_budget_planId_year_month_key\" exists on (planId, year, month)",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb)) AS \"result\"",
+        "params": [
+          "plan_month_budget_planId_year_month_key",
+          "public",
+          "\"public\".\"plan_month_budget\"",
+          "u",
+          "[\"planId\",\"year\",\"month\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.pull_request.pull_request_owner_repo_number_key",
+    "label": "Add unique constraint on \"pull_request\" (owner, repo, number)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "pull_request_owner_repo_number_key",
+        "table": "pull_request"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"pull_request_owner_repo_number_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "pull_request_owner_repo_number_key",
+          "public",
+          "\"public\".\"pull_request\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"pull_request_owner_repo_number_key\" on \"pull_request\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"pull_request_owner_repo_number_key\"",
+        "sql": "ALTER TABLE \"public\".\"pull_request\" ADD CONSTRAINT \"pull_request_owner_repo_number_key\" UNIQUE (\"owner\", \"repo\", \"number\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify unique constraint \"pull_request_owner_repo_number_key\" exists on (owner, repo, number)",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb)) AS \"result\"",
+        "params": [
+          "pull_request_owner_repo_number_key",
+          "public",
+          "\"public\".\"pull_request\"",
+          "u",
+          "[\"owner\",\"repo\",\"number\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.skill.skill_planId_name_key",
+    "label": "Add unique constraint on \"skill\" (planId, name)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "skill_planId_name_key",
+        "table": "skill"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"skill_planId_name_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "skill_planId_name_key",
+          "public",
+          "\"public\".\"skill\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"skill_planId_name_key\" on \"skill\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"skill_planId_name_key\"",
+        "sql": "ALTER TABLE \"public\".\"skill\" ADD CONSTRAINT \"skill_planId_name_key\" UNIQUE (\"planId\", \"name\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify unique constraint \"skill_planId_name_key\" exists on (planId, name)",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb)) AS \"result\"",
+        "params": [
+          "skill_planId_name_key",
+          "public",
+          "\"public\".\"skill\"",
+          "u",
+          "[\"planId\",\"name\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.task.task_key_key",
+    "label": "Add unique constraint on \"task\" (key)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "task_key_key",
+        "table": "task"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"task_key_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "task_key_key",
+          "public",
+          "\"public\".\"task\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"task_key_key\" on \"task\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"task_key_key\"",
+        "sql": "ALTER TABLE \"public\".\"task\" ADD CONSTRAINT \"task_key_key\" UNIQUE (\"key\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify unique constraint \"task_key_key\" exists on (key)",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb)) AS \"result\"",
+        "params": [
+          "task_key_key",
+          "public",
+          "\"public\".\"task\"",
+          "u",
+          "[\"key\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.assessment.assessment_taskId_idx_4965c936",
+    "label": "Create index \"assessment_taskId_idx_4965c936\" on \"assessment\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "assessment_taskId_idx_4965c936",
+        "table": "assessment"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"assessment_taskId_idx_4965c936\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"assessment_taskId_idx_4965c936\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"assessment_taskId_idx_4965c936\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"assessment_taskId_idx_4965c936\"",
+        "sql": "CREATE INDEX \"assessment_taskId_idx_4965c936\" ON \"public\".\"assessment\" (\"taskId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"assessment_taskId_idx_4965c936\" exists on \"assessment\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"assessment_taskId_idx_4965c936\"",
+          "i",
+          "I",
+          "\"public\".\"assessment\"",
+          "btree",
+          "[\"taskId\"]",
+          "[0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.assessment_result.assessment_result_assessmentId_idx_1fe05216",
+    "label": "Create index \"assessment_result_assessmentId_idx_1fe05216\" on \"assessment_result\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "assessment_result_assessmentId_idx_1fe05216",
+        "table": "assessment_result"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"assessment_result_assessmentId_idx_1fe05216\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"assessment_result_assessmentId_idx_1fe05216\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"assessment_result_assessmentId_idx_1fe05216\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"assessment_result_assessmentId_idx_1fe05216\"",
+        "sql": "CREATE INDEX \"assessment_result_assessmentId_idx_1fe05216\" ON \"public\".\"assessment_result\" (\"assessmentId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"assessment_result_assessmentId_idx_1fe05216\" exists on \"assessment_result\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"assessment_result_assessmentId_idx_1fe05216\"",
+          "i",
+          "I",
+          "\"public\".\"assessment_result\"",
+          "btree",
+          "[\"assessmentId\"]",
+          "[0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.assessment_result.assessment_result_skillId_idx_6e19993d",
+    "label": "Create index \"assessment_result_skillId_idx_6e19993d\" on \"assessment_result\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "assessment_result_skillId_idx_6e19993d",
+        "table": "assessment_result"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"assessment_result_skillId_idx_6e19993d\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"assessment_result_skillId_idx_6e19993d\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"assessment_result_skillId_idx_6e19993d\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"assessment_result_skillId_idx_6e19993d\"",
+        "sql": "CREATE INDEX \"assessment_result_skillId_idx_6e19993d\" ON \"public\".\"assessment_result\" (\"skillId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"assessment_result_skillId_idx_6e19993d\" exists on \"assessment_result\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"assessment_result_skillId_idx_6e19993d\"",
+          "i",
+          "I",
+          "\"public\".\"assessment_result\"",
+          "btree",
+          "[\"skillId\"]",
+          "[0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.plan_day.plan_day_planId_idx_5b32079a",
+    "label": "Create index \"plan_day_planId_idx_5b32079a\" on \"plan_day\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "plan_day_planId_idx_5b32079a",
+        "table": "plan_day"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"plan_day_planId_idx_5b32079a\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"plan_day_planId_idx_5b32079a\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"plan_day_planId_idx_5b32079a\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"plan_day_planId_idx_5b32079a\"",
+        "sql": "CREATE INDEX \"plan_day_planId_idx_5b32079a\" ON \"public\".\"plan_day\" (\"planId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"plan_day_planId_idx_5b32079a\" exists on \"plan_day\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"plan_day_planId_idx_5b32079a\"",
+          "i",
+          "I",
+          "\"public\".\"plan_day\"",
+          "btree",
+          "[\"planId\"]",
+          "[0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.plan_month_budget.plan_month_budget_planId_idx_5b32079a",
+    "label": "Create index \"plan_month_budget_planId_idx_5b32079a\" on \"plan_month_budget\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "plan_month_budget_planId_idx_5b32079a",
+        "table": "plan_month_budget"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"plan_month_budget_planId_idx_5b32079a\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"plan_month_budget_planId_idx_5b32079a\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"plan_month_budget_planId_idx_5b32079a\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"plan_month_budget_planId_idx_5b32079a\"",
+        "sql": "CREATE INDEX \"plan_month_budget_planId_idx_5b32079a\" ON \"public\".\"plan_month_budget\" (\"planId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"plan_month_budget_planId_idx_5b32079a\" exists on \"plan_month_budget\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"plan_month_budget_planId_idx_5b32079a\"",
+          "i",
+          "I",
+          "\"public\".\"plan_month_budget\"",
+          "btree",
+          "[\"planId\"]",
+          "[0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.pull_request.pull_request_taskId_idx_4965c936",
+    "label": "Create index \"pull_request_taskId_idx_4965c936\" on \"pull_request\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "pull_request_taskId_idx_4965c936",
+        "table": "pull_request"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"pull_request_taskId_idx_4965c936\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"pull_request_taskId_idx_4965c936\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"pull_request_taskId_idx_4965c936\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"pull_request_taskId_idx_4965c936\"",
+        "sql": "CREATE INDEX \"pull_request_taskId_idx_4965c936\" ON \"public\".\"pull_request\" (\"taskId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"pull_request_taskId_idx_4965c936\" exists on \"pull_request\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"pull_request_taskId_idx_4965c936\"",
+          "i",
+          "I",
+          "\"public\".\"pull_request\"",
+          "btree",
+          "[\"taskId\"]",
+          "[0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.skill.skill_planId_idx_5b32079a",
+    "label": "Create index \"skill_planId_idx_5b32079a\" on \"skill\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "skill_planId_idx_5b32079a",
+        "table": "skill"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"skill_planId_idx_5b32079a\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"skill_planId_idx_5b32079a\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"skill_planId_idx_5b32079a\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"skill_planId_idx_5b32079a\"",
+        "sql": "CREATE INDEX \"skill_planId_idx_5b32079a\" ON \"public\".\"skill\" (\"planId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"skill_planId_idx_5b32079a\" exists on \"skill\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"skill_planId_idx_5b32079a\"",
+          "i",
+          "I",
+          "\"public\".\"skill\"",
+          "btree",
+          "[\"planId\"]",
+          "[0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.task.task_planDayId_idx_2b83cf1a",
+    "label": "Create index \"task_planDayId_idx_2b83cf1a\" on \"task\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "task_planDayId_idx_2b83cf1a",
+        "table": "task"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"task_planDayId_idx_2b83cf1a\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"task_planDayId_idx_2b83cf1a\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"task_planDayId_idx_2b83cf1a\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"task_planDayId_idx_2b83cf1a\"",
+        "sql": "CREATE INDEX \"task_planDayId_idx_2b83cf1a\" ON \"public\".\"task\" (\"planDayId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"task_planDayId_idx_2b83cf1a\" exists on \"task\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"task_planDayId_idx_2b83cf1a\"",
+          "i",
+          "I",
+          "\"public\".\"task\"",
+          "btree",
+          "[\"planDayId\"]",
+          "[0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.task.task_primarySkillId_idx_d7947513",
+    "label": "Create index \"task_primarySkillId_idx_d7947513\" on \"task\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "task_primarySkillId_idx_d7947513",
+        "table": "task"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"task_primarySkillId_idx_d7947513\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"task_primarySkillId_idx_d7947513\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"task_primarySkillId_idx_d7947513\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"task_primarySkillId_idx_d7947513\"",
+        "sql": "CREATE INDEX \"task_primarySkillId_idx_d7947513\" ON \"public\".\"task\" (\"primarySkillId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"task_primarySkillId_idx_d7947513\" exists on \"task\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"task_primarySkillId_idx_d7947513\"",
+          "i",
+          "I",
+          "\"public\".\"task\"",
+          "btree",
+          "[\"primarySkillId\"]",
+          "[0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.task_skill.task_skill_skillId_idx_6e19993d",
+    "label": "Create index \"task_skill_skillId_idx_6e19993d\" on \"task_skill\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "task_skill_skillId_idx_6e19993d",
+        "table": "task_skill"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"task_skill_skillId_idx_6e19993d\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"task_skill_skillId_idx_6e19993d\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"task_skill_skillId_idx_6e19993d\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"task_skill_skillId_idx_6e19993d\"",
+        "sql": "CREATE INDEX \"task_skill_skillId_idx_6e19993d\" ON \"public\".\"task_skill\" (\"skillId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"task_skill_skillId_idx_6e19993d\" exists on \"task_skill\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"task_skill_skillId_idx_6e19993d\"",
+          "i",
+          "I",
+          "\"public\".\"task_skill\"",
+          "btree",
+          "[\"skillId\"]",
+          "[0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.task_skill.task_skill_taskId_idx_4965c936",
+    "label": "Create index \"task_skill_taskId_idx_4965c936\" on \"task_skill\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "task_skill_taskId_idx_4965c936",
+        "table": "task_skill"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"task_skill_taskId_idx_4965c936\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"task_skill_taskId_idx_4965c936\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"task_skill_taskId_idx_4965c936\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"task_skill_taskId_idx_4965c936\"",
+        "sql": "CREATE INDEX \"task_skill_taskId_idx_4965c936\" ON \"public\".\"task_skill\" (\"taskId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"task_skill_taskId_idx_4965c936\" exists on \"task_skill\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"task_skill_taskId_idx_4965c936\"",
+          "i",
+          "I",
+          "\"public\".\"task_skill\"",
+          "btree",
+          "[\"taskId\"]",
+          "[0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.worklog.worklog_taskId_idx_4965c936",
+    "label": "Create index \"worklog_taskId_idx_4965c936\" on \"worklog\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "worklog_taskId_idx_4965c936",
+        "table": "worklog"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"worklog_taskId_idx_4965c936\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"worklog_taskId_idx_4965c936\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"worklog_taskId_idx_4965c936\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"worklog_taskId_idx_4965c936\"",
+        "sql": "CREATE INDEX \"worklog_taskId_idx_4965c936\" ON \"public\".\"worklog\" (\"taskId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"worklog_taskId_idx_4965c936\" exists on \"worklog\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"worklog_taskId_idx_4965c936\"",
+          "i",
+          "I",
+          "\"public\".\"worklog\"",
+          "btree",
+          "[\"taskId\"]",
+          "[0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.assessment.assessment_taskId_fkey",
+    "label": "Add foreign key \"assessment_taskId_fkey\" on \"assessment\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "assessment_taskId_fkey",
+        "table": "assessment"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"assessment_taskId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "assessment_taskId_fkey",
+          "public",
+          "\"public\".\"assessment\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"assessment_taskId_fkey\" on \"assessment\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"assessment_taskId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"assessment\"\nADD CONSTRAINT \"assessment_taskId_fkey\"\nFOREIGN KEY (\"taskId\")\nREFERENCES \"public\".\"task\" (\"id\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"assessment_taskId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "assessment_taskId_fkey",
+          "public",
+          "\"public\".\"assessment\"",
+          "f",
+          "[\"taskId\"]",
+          "\"public\".\"task\"",
+          "[\"id\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.assessment_result.assessment_result_assessmentId_fkey",
+    "label": "Add foreign key \"assessment_result_assessmentId_fkey\" on \"assessment_result\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "assessment_result_assessmentId_fkey",
+        "table": "assessment_result"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"assessment_result_assessmentId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "assessment_result_assessmentId_fkey",
+          "public",
+          "\"public\".\"assessment_result\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"assessment_result_assessmentId_fkey\" on \"assessment_result\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"assessment_result_assessmentId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"assessment_result\"\nADD CONSTRAINT \"assessment_result_assessmentId_fkey\"\nFOREIGN KEY (\"assessmentId\")\nREFERENCES \"public\".\"assessment\" (\"id\")\nON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"assessment_result_assessmentId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "assessment_result_assessmentId_fkey",
+          "public",
+          "\"public\".\"assessment_result\"",
+          "f",
+          "[\"assessmentId\"]",
+          "\"public\".\"assessment\"",
+          "[\"id\"]",
+          "c",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.assessment_result.assessment_result_skillId_fkey",
+    "label": "Add foreign key \"assessment_result_skillId_fkey\" on \"assessment_result\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "assessment_result_skillId_fkey",
+        "table": "assessment_result"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"assessment_result_skillId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "assessment_result_skillId_fkey",
+          "public",
+          "\"public\".\"assessment_result\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"assessment_result_skillId_fkey\" on \"assessment_result\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"assessment_result_skillId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"assessment_result\"\nADD CONSTRAINT \"assessment_result_skillId_fkey\"\nFOREIGN KEY (\"skillId\")\nREFERENCES \"public\".\"skill\" (\"id\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"assessment_result_skillId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "assessment_result_skillId_fkey",
+          "public",
+          "\"public\".\"assessment_result\"",
+          "f",
+          "[\"skillId\"]",
+          "\"public\".\"skill\"",
+          "[\"id\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.plan_day.plan_day_planId_fkey",
+    "label": "Add foreign key \"plan_day_planId_fkey\" on \"plan_day\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "plan_day_planId_fkey",
+        "table": "plan_day"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"plan_day_planId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "plan_day_planId_fkey",
+          "public",
+          "\"public\".\"plan_day\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"plan_day_planId_fkey\" on \"plan_day\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"plan_day_planId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"plan_day\"\nADD CONSTRAINT \"plan_day_planId_fkey\"\nFOREIGN KEY (\"planId\")\nREFERENCES \"public\".\"plan\" (\"id\")\nON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"plan_day_planId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "plan_day_planId_fkey",
+          "public",
+          "\"public\".\"plan_day\"",
+          "f",
+          "[\"planId\"]",
+          "\"public\".\"plan\"",
+          "[\"id\"]",
+          "c",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.plan_month_budget.plan_month_budget_planId_fkey",
+    "label": "Add foreign key \"plan_month_budget_planId_fkey\" on \"plan_month_budget\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "plan_month_budget_planId_fkey",
+        "table": "plan_month_budget"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"plan_month_budget_planId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "plan_month_budget_planId_fkey",
+          "public",
+          "\"public\".\"plan_month_budget\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"plan_month_budget_planId_fkey\" on \"plan_month_budget\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"plan_month_budget_planId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"plan_month_budget\"\nADD CONSTRAINT \"plan_month_budget_planId_fkey\"\nFOREIGN KEY (\"planId\")\nREFERENCES \"public\".\"plan\" (\"id\")\nON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"plan_month_budget_planId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "plan_month_budget_planId_fkey",
+          "public",
+          "\"public\".\"plan_month_budget\"",
+          "f",
+          "[\"planId\"]",
+          "\"public\".\"plan\"",
+          "[\"id\"]",
+          "c",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.pull_request.pull_request_taskId_fkey",
+    "label": "Add foreign key \"pull_request_taskId_fkey\" on \"pull_request\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "pull_request_taskId_fkey",
+        "table": "pull_request"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"pull_request_taskId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "pull_request_taskId_fkey",
+          "public",
+          "\"public\".\"pull_request\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"pull_request_taskId_fkey\" on \"pull_request\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"pull_request_taskId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"pull_request\"\nADD CONSTRAINT \"pull_request_taskId_fkey\"\nFOREIGN KEY (\"taskId\")\nREFERENCES \"public\".\"task\" (\"id\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"pull_request_taskId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "pull_request_taskId_fkey",
+          "public",
+          "\"public\".\"pull_request\"",
+          "f",
+          "[\"taskId\"]",
+          "\"public\".\"task\"",
+          "[\"id\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.skill.skill_planId_fkey",
+    "label": "Add foreign key \"skill_planId_fkey\" on \"skill\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "skill_planId_fkey",
+        "table": "skill"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"skill_planId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "skill_planId_fkey",
+          "public",
+          "\"public\".\"skill\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"skill_planId_fkey\" on \"skill\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"skill_planId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"skill\"\nADD CONSTRAINT \"skill_planId_fkey\"\nFOREIGN KEY (\"planId\")\nREFERENCES \"public\".\"plan\" (\"id\")\nON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"skill_planId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "skill_planId_fkey",
+          "public",
+          "\"public\".\"skill\"",
+          "f",
+          "[\"planId\"]",
+          "\"public\".\"plan\"",
+          "[\"id\"]",
+          "c",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.task.task_planDayId_fkey",
+    "label": "Add foreign key \"task_planDayId_fkey\" on \"task\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "task_planDayId_fkey",
+        "table": "task"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"task_planDayId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "task_planDayId_fkey",
+          "public",
+          "\"public\".\"task\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"task_planDayId_fkey\" on \"task\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"task_planDayId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"task\"\nADD CONSTRAINT \"task_planDayId_fkey\"\nFOREIGN KEY (\"planDayId\")\nREFERENCES \"public\".\"plan_day\" (\"id\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"task_planDayId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "task_planDayId_fkey",
+          "public",
+          "\"public\".\"task\"",
+          "f",
+          "[\"planDayId\"]",
+          "\"public\".\"plan_day\"",
+          "[\"id\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.task.task_primarySkillId_fkey",
+    "label": "Add foreign key \"task_primarySkillId_fkey\" on \"task\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "task_primarySkillId_fkey",
+        "table": "task"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"task_primarySkillId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "task_primarySkillId_fkey",
+          "public",
+          "\"public\".\"task\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"task_primarySkillId_fkey\" on \"task\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"task_primarySkillId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"task\"\nADD CONSTRAINT \"task_primarySkillId_fkey\"\nFOREIGN KEY (\"primarySkillId\")\nREFERENCES \"public\".\"skill\" (\"id\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"task_primarySkillId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "task_primarySkillId_fkey",
+          "public",
+          "\"public\".\"task\"",
+          "f",
+          "[\"primarySkillId\"]",
+          "\"public\".\"skill\"",
+          "[\"id\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.task_skill.task_skill_skillId_fkey",
+    "label": "Add foreign key \"task_skill_skillId_fkey\" on \"task_skill\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "task_skill_skillId_fkey",
+        "table": "task_skill"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"task_skill_skillId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "task_skill_skillId_fkey",
+          "public",
+          "\"public\".\"task_skill\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"task_skill_skillId_fkey\" on \"task_skill\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"task_skill_skillId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"task_skill\"\nADD CONSTRAINT \"task_skill_skillId_fkey\"\nFOREIGN KEY (\"skillId\")\nREFERENCES \"public\".\"skill\" (\"id\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"task_skill_skillId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "task_skill_skillId_fkey",
+          "public",
+          "\"public\".\"task_skill\"",
+          "f",
+          "[\"skillId\"]",
+          "\"public\".\"skill\"",
+          "[\"id\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.task_skill.task_skill_taskId_fkey",
+    "label": "Add foreign key \"task_skill_taskId_fkey\" on \"task_skill\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "task_skill_taskId_fkey",
+        "table": "task_skill"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"task_skill_taskId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "task_skill_taskId_fkey",
+          "public",
+          "\"public\".\"task_skill\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"task_skill_taskId_fkey\" on \"task_skill\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"task_skill_taskId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"task_skill\"\nADD CONSTRAINT \"task_skill_taskId_fkey\"\nFOREIGN KEY (\"taskId\")\nREFERENCES \"public\".\"task\" (\"id\")\nON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"task_skill_taskId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "task_skill_taskId_fkey",
+          "public",
+          "\"public\".\"task_skill\"",
+          "f",
+          "[\"taskId\"]",
+          "\"public\".\"task\"",
+          "[\"id\"]",
+          "c",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.worklog.worklog_taskId_fkey",
+    "label": "Add foreign key \"worklog_taskId_fkey\" on \"worklog\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "worklog_taskId_fkey",
+        "table": "worklog"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"worklog_taskId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "worklog_taskId_fkey",
+          "public",
+          "\"public\".\"worklog\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"worklog_taskId_fkey\" on \"worklog\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"worklog_taskId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"worklog\"\nADD CONSTRAINT \"worklog_taskId_fkey\"\nFOREIGN KEY (\"taskId\")\nREFERENCES \"public\".\"task\" (\"id\")\nON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"worklog_taskId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "worklog_taskId_fkey",
+          "public",
+          "\"public\".\"worklog\"",
+          "f",
+          "[\"taskId\"]",
+          "\"public\".\"task\"",
+          "[\"id\"]",
+          "c",
+          "a"
+        ]
+      }
+    ]
+  }
+]

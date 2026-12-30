@@ -1,0 +1,536 @@
+demo: false
+tasks:
+- key: DEV-082
+  title: Определить требования к стенду и выбрать VPS
+  plannedOn: '2027-04-01'
+  estimateMinutes: 60
+  status: planned
+  type: design
+  description: Оцени потребление CPU, памяти и диска мартовским маркетплейсом. Сравни варианты на двух и трёх
+    VPS для собственного Kubernetes. Проверь доступность аварийной консоли, сетевые ограничения, условия оплаты
+    и удаления ресурсов.
+  acceptanceCriteria: Есть сравнение двух конфигураций с расходами за месяц, включая диски, адреса и трафик. Определены
+    лимит затрат, выбранный вариант, дата пересмотра аренды и допустимые отказы. Сохрани обоснование в репозитории.
+  primarySkill: Linux Administration
+  extraSkills:
+  - System Design
+  - Networking, VPN и Firewall
+  - Kubernetes Administration
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-083
+  title: Подготовить основной и аварийный доступ
+  plannedOn: '2027-04-03'
+  estimateMinutes: 60
+  status: planned
+  type: practice
+  description: До аренды определи порядок доступа к панели провайдера и восстановления учётной записи. Подготовь
+    отдельные ключи SSH для обычной работы и восстановления. Определи место хранения резервных данных вне репозитория
+    и VPS.
+  acceptanceCriteria: Доступ к панели защищён вторым фактором, резервные коды доступны независимо от основного
+    устройства. Есть инструкция для двух случаев — утрачен ключ и недоступен VPN. В репозитории нет закрытых ключей,
+    паролей и кодов восстановления.
+  primarySkill: Управление доступом и безопасностью
+  extraSkills:
+  - Linux Administration
+  - Networking, VPN и Firewall
+  - SRE, Incident Management и Disaster Recovery
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-084
+  title: Арендовать первый VPS и проверить консоль
+  plannedOn: '2027-04-03'
+  estimateMinutes: 30
+  status: planned
+  type: practice
+  description: В пределах выбранного бюджета арендуй первый учебный сервер. Для первичной настройки ограничь доступ
+    своим адресом или используй консоль. Проверь, что можешь управлять машиной независимо от SSH.
+  acceptanceCriteria: Оплачиваемые ресурсы сверены с расчётом. Идентичность сервера проверена через доверенный
+    канал. Доступ через консоль подтверждён до изменения сети.
+  primarySkill: Linux Administration
+  extraSkills:
+  - Управление доступом и безопасностью
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-085
+  title: Зафиксировать исходное состояние сервера
+  plannedOn: '2027-04-04'
+  estimateMinutes: 30
+  status: planned
+  type: review
+  description: Собери сведения о версии ОС, ресурсах, службах, сетевых интерфейсах и состоянии после перезагрузки.
+    Сравни с требованиями стенда.
+  acceptanceCriteria: В отчёте указаны расхождения с планом и изменения, которые потребуется воспроизвести на
+    других узлах. Перед публикацией исключены секреты.
+  primarySkill: Linux Administration
+  extraSkills:
+  - Управление доступом и безопасностью
+  - Infrastructure as Code — Terraform, Ansible
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-086
+  title: Подготовить остальные узлы и проверить Linux
+  plannedOn: '2027-04-06'
+  estimateMinutes: 60
+  status: planned
+  type: practice
+  description: Добавь остальные VPS по выбранной конфигурации. Проверь состояние ОС, обновления, время, диски,
+    перезапуск, права администратора и системные журналы. Ограничь временный вход снаружи до завершения настройки
+    VPN.
+  acceptanceCriteria: На всех узлах есть индивидуальные имена и непривилегированный административный доступ с
+    повышением прав. Составлен перечень изменений для Ansible. Указана фактическая стоимость стенда.
+  primarySkill: Linux Administration
+  extraSkills:
+  - Управление доступом и безопасностью
+  - Infrastructure as Code — Terraform, Ansible
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-087
+  title: Спроектировать приватную сеть управления
+  plannedOn: '2027-04-07'
+  estimateMinutes: 60
+  status: planned
+  type: design
+  description: Нарисуй связи между рабочим устройством, VPS и будущими узлами Kubernetes. Выбери топологию WireGuard.
+    Согласуй адреса с домашней сетью, Docker, будущими сетями Pod и Service. Раздели административный и прикладной
+    трафик.
+  acceptanceCriteria: Схема содержит непересекающиеся диапазоны, маршруты и матрицу разрешённых соединений. Объясни,
+    кто сохраняет связь при отключении одного VPN-узла. Учти IPv6, если он выдан.
+  primarySkill: Networking, VPN и Firewall
+  extraSkills:
+  - Kubernetes Administration
+  - Kubernetes Networking и Storage
+  - Управление доступом и безопасностью
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-088
+  title: Объединить серверы и рабочее устройство через WireGuard
+  plannedOn: '2027-04-08'
+  estimateMinutes: 90
+  status: planned
+  type: practice
+  description: Реализуй свою схему. Проверь доступ администратора к каждому узлу и межсерверную связь по приватным
+    адресам. Сохрани аварийный доступ на время работ.
+  acceptanceCriteria: Проверены все запланированные направления связи и восстановление туннелей после перезапуска.
+    В отчёте есть фактические маршруты и проверка, что посторонний трафик не уходит в VPN.
+  primarySkill: Networking, VPN и Firewall
+  extraSkills:
+  - Linux Administration
+  - Управление доступом и безопасностью
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-089
+  title: Ограничить сетевой доступ к узлам
+  plannedOn: '2027-04-10'
+  estimateMinutes: 60
+  status: planned
+  type: practice
+  description: Примени правила провайдера и узлов согласно матрице. Закрой публичный SSH только после успешного
+    входа через VPN и проверки консоли. Проверь свои узлы с рабочего устройства с VPN и без него.
+  acceptanceCriteria: Через VPN доступ к администрированию сохранён. Без VPN новое SSH-соединение по каждому публичному
+    адресу невозможно. Временные исключения удалены. Подготовлен порядок отката.
+  primarySkill: Networking, VPN и Firewall
+  extraSkills:
+  - Управление доступом и безопасностью
+  - Linux Administration
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-090
+  title: Оставить вход по SSH только по ключам
+  plannedOn: '2027-04-10'
+  estimateMinutes: 60
+  status: planned
+  type: practice
+  description: Настрой доступ к VPS через персональную учётную запись. Исключи прямой вход root и альтернативные
+    способы входа по паролю. До закрытия текущего сеанса проверь новый независимый сеанс.
+  acceptanceCriteria: На каждом узле вход с разрешённым ключом по VPN успешен. Вход по паролю, с посторонним тестовым
+    ключом и прямой вход root отклонены. Для каждого случая записана причина результата.
+  primarySkill: Управление доступом и безопасностью
+  extraSkills:
+  - Linux Administration
+  - Networking, VPN и Firewall
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-091
+  title: Проверить восстановление при потере ключа и VPN
+  plannedOn: '2027-04-11'
+  estimateMinutes: 60
+  status: planned
+  type: experiment
+  description: На одном учебном VPS смоделируй недоступность основного ключа без его уничтожения. Затем проверь
+    независимую консоль при отключённом клиентском VPN. Отработай замену и отзыв тестового ключа.
+  acceptanceCriteria: Резервный вход проверен, отозванный тестовый ключ не принимается. Измерено время восстановления.
+    После эксперимента нет постоянного обхода правил SSH и VPN. Обновлена инструкция.
+  primarySkill: Управление доступом и безопасностью
+  extraSkills:
+  - SRE, Incident Management и Disaster Recovery
+  - Networking, VPN и Firewall
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-092
+  title: Автоматизировать базовую конфигурацию через Ansible
+  plannedOn: '2027-04-13'
+  estimateMinutes: 60
+  status: planned
+  type: practice
+  description: Перенеси повторяемые настройки Linux, доступа и сети в Ansible. Проверь применение сначала на одном
+    узле. Предусмотри сохранение административного доступа и выбор целевого окружения.
+  acceptanceCriteria: Из репозитория воспроизводится базовая конфигурация. Повторный запуск на настроенном узле
+    не создаёт лишних изменений. Для оставшихся ручных действий есть список с причинами.
+  primarySkill: Infrastructure as Code — Terraform, Ansible
+  extraSkills:
+  - Linux Administration
+  - Networking, VPN и Firewall
+  - Управление доступом и безопасностью
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-093
+  title: Внедрить Ansible Vault и проверить восстановление
+  plannedOn: '2027-04-14'
+  estimateMinutes: 60
+  status: planned
+  type: practice
+  description: Обязательно примени Ansible Vault к секретным переменным автоматизации. Раздели тестовые и рабочие
+    значения с помощью Vault ID. На учебных значениях проверь смену пароля Vault, ротацию самого секрета и доступ
+    с резервного носителя.
+  acceptanceCriteria: В Git попадает только зашифрованное содержимое секретов. Пароли Vault хранятся отдельно.
+    Проверь журналы обычного и ошибочного запуска на тестовой метке. Старый пароль не открывает обновлённый файл,
+    актуальный резервный доступ работает. Зафиксируй различие между сменой пароля Vault и заменой секрета.
+  primarySkill: Infrastructure as Code — Terraform, Ansible
+  extraSkills:
+  - Управление доступом и безопасностью
+  - SRE, Incident Management и Disaster Recovery
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-094
+  title: Проверить сеть после автоматизации
+  plannedOn: '2027-04-15'
+  estimateMinutes: 90
+  status: planned
+  type: experiment
+  description: Разверни конфигурацию на остальных узлах по одному. Используй следующий узел как проверку воспроизводимости.
+    Исследуй один обратимый сбой связи на учебном интерфейсе, сохранив независимый доступ.
+  acceptanceCriteria: Сравни маршруты, разрешённые соединения и доступность после перезапуска. Задокументируй
+    симптом, диагностику, восстановление и повторный тест. Публичный SSH остаётся закрытым.
+  primarySkill: Networking, VPN и Firewall
+  extraSkills:
+  - Infrastructure as Code — Terraform, Ansible
+  - Управление доступом и безопасностью
+  - Kubernetes Networking и Storage
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-095
+  title: Подготовить ОС для Kubernetes
+  plannedOn: '2027-04-17'
+  estimateMinutes: 60
+  status: planned
+  type: practice
+  description: Определи требования выбранных версий Kubernetes и контейнерной среды к Linux. Воспроизведи подготовку
+    узлов через Ansible и проверь состояние после перезагрузки.
+  acceptanceCriteria: Записаны версии, результаты проверки Linux и состояние контейнерной среды на каждом узле.
+    Необходимые изменения сохраняются после перезагрузки.
+  primarySkill: Linux Administration
+  extraSkills:
+  - Kubernetes Administration
+  - Infrastructure as Code — Terraform, Ansible
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-096
+  title: Спроектировать собственный Kubernetes-кластер
+  plannedOn: '2027-04-17'
+  estimateMinutes: 60
+  status: planned
+  type: design
+  description: Выбери роли узлов, способ установки, адреса управления и сетевую реализацию. Сопоставь варианты
+    с бюджетом и потреблением мартовского приложения. Управляемый Kubernetes остаётся на май.
+  acceptanceCriteria: На схеме видны зависимости и точки отказа. Выбран способ обеспечить приватный доступ к API
+    и применение NetworkPolicy. Описано влияние потери каждого VPS.
+  primarySkill: Kubernetes Administration
+  extraSkills:
+  - System Design
+  - Networking, VPN и Firewall
+  - Kubernetes Networking и Storage
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-097
+  title: Запустить плоскость управления Kubernetes
+  plannedOn: '2027-04-18'
+  estimateMinutes: 60
+  status: planned
+  type: practice
+  description: Подними собственную плоскость управления по выбранному проекту. Проверь приватный административный
+    доступ и сопоставь наблюдаемое состояние с ожидаемым на этой стадии установки.
+  acceptanceCriteria: API доступен администратору по приватному пути и недоступен через публичные адреса. Состояние
+    компонентов и ожидаемые ограничения запуска зафиксированы. Учётные данные кластера отсутствуют в Git.
+  primarySkill: Kubernetes Administration
+  extraSkills:
+  - Networking, VPN и Firewall
+  - Управление доступом и безопасностью
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-098
+  title: Подключить узлы и запустить кластерную сеть
+  plannedOn: '2027-04-20'
+  estimateMinutes: 60
+  status: planned
+  type: practice
+  description: Присоедини оставшиеся узлы и установи выбранную реализацию кластерной сети. Проверь фактические
+    адреса узлов, маршруты и системные компоненты.
+  acceptanceCriteria: Все запланированные узлы готовы. Системные компоненты работают, сведения об адресах соответствуют
+    схеме. Объяснены отклонения от проекта.
+  primarySkill: Kubernetes Administration
+  extraSkills:
+  - Kubernetes Networking и Storage
+  - Networking, VPN и Firewall
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-099
+  title: Проверить размещение и доступ приложения
+  plannedOn: '2027-04-21'
+  estimateMinutes: 60
+  status: planned
+  type: practice
+  description: Разверни тестовую нагрузку. Определи, какие права нужны приложению и оператору развёртывания. Сравни
+    ожидаемое размещение с фактическим и проверь разграничение доступа.
+  acceptanceCriteria: Приложение запускается без административных прав на кластер. Продемонстрированы разрешённое
+    и запрещённое действия. Зафиксированы причины размещения экземпляров на узлах.
+  primarySkill: Kubernetes Administration
+  extraSkills:
+  - Управление доступом и безопасностью
+  - CI/CD, Helm и GitOps
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-100
+  title: Проверить DNS, межузловую связь и NetworkPolicy
+  plannedOn: '2027-04-22'
+  estimateMinutes: 90
+  status: planned
+  type: experiment
+  description: Подготовь тестовые источники и получатели трафика. Проверь доступ по имени сервиса и между узлами.
+    Ограничь взаимодействие согласно матрице и повтори положительные и отрицательные проверки.
+  acceptanceCriteria: Есть сравнение до и после применения политики. Разрешённый клиент получает ответ, запрещённый
+    не получает, DNS сохраняется. Если топология не позволяет проверить межузловой трафик Pod, обозначь этот пробел
+    и отдельно проверь связь узлов.
+  primarySkill: Kubernetes Networking и Storage
+  extraSkills:
+  - Networking, VPN и Firewall
+  - Kubernetes Administration
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-101
+  title: Проверить постоянное хранение данных
+  plannedOn: '2027-04-24'
+  estimateMinutes: 60
+  status: planned
+  type: experiment
+  description: Определи требования PostgreSQL и RabbitMQ к хранению на стенде. Проверь выбранный способ выделения
+    хранилища на тестовых данных и исследуй поведение при пересоздании Pod.
+  acceptanceCriteria: Данные доступны после пересоздания тестового Pod. Описаны ограничения привязки к узлу, судьба
+    данных при потере VPS и границы проведённого испытания.
+  primarySkill: Kubernetes Networking и Storage
+  extraSkills:
+  - Репликация и восстановление данных
+  - SRE, Incident Management и Disaster Recovery
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-102
+  title: Подготовить карту переноса маркетплейса из Compose
+  plannedOn: '2027-04-24'
+  estimateMinutes: 60
+  status: planned
+  type: design
+  description: Сопоставь сервисы, зависимости, образы, секреты, хранилища и точки входа мартовского проекта с
+    ресурсами стенда. Выбери способ публикации через Ingress. Оставь БД, брокер и административные интерфейсы
+    приватными.
+  acceptanceCriteria: Каждый компонент имеет назначение, путь получения конфигурации и критерий готовности. Определены
+    порядок запуска, доступный ресурсный запас, требования к входящему трафику и способ отката.
+  primarySkill: Kubernetes Administration
+  extraSkills:
+  - Kubernetes Networking и Storage
+  - CI/CD, Helm и GitOps
+  - Управление доступом и безопасностью
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-103
+  title: Подготовить окружение для выпуска приложения
+  plannedOn: '2027-04-25'
+  estimateMinutes: 60
+  status: planned
+  type: practice
+  description: Подготовь доступ к образам, конфигурации, зависимостям с состоянием и выбранной точке входа. Примени
+    согласованные ограничения доступа. Проверь готовность окружения тестовым запросом.
+  acceptanceCriteria: Образы доступны узлам. База и брокер готовы для подключения приложения по приватной сети.
+    Тестовый запрос проходит по выбранному пути. Конфиденциальные данные не попали в артефакты и логи.
+  primarySkill: Kubernetes Administration
+  extraSkills:
+  - Kubernetes Networking и Storage
+  - CI/CD, Helm и GitOps
+  - Управление доступом и безопасностью
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-104
+  title: Подготовить Helm-релиз маркетплейса
+  plannedOn: '2027-04-27'
+  estimateMinutes: 60
+  status: planned
+  type: practice
+  description: Оформи развёртывание сервисов мартовского проекта через Helm. Раздели общую конфигурацию, параметры
+    окружения и секреты. Подготовь команды проверки и выпуска.
+  acceptanceCriteria: Шаблоны проходят проверку. Параметры стенда меняются без исправления исходного кода приложения.
+    В отслеживаемых файлах и выводе проверки нет открытых секретов.
+  primarySkill: CI/CD, Helm и GitOps
+  extraSkills:
+  - Kubernetes Administration
+  - Управление доступом и безопасностью
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-105
+  title: Выпустить маркетплейс и проверить откат
+  plannedOn: '2027-04-28'
+  estimateMinutes: 60
+  status: planned
+  type: practice
+  description: Разверни приложение на собственном кластере. Проведи контрольную покупку через имитатор оплаты.
+    Выпусти обратимое изменение одного компонента и верни предыдущую версию.
+  acceptanceCriteria: Заказ проходит от принятия до результата, уведомление и аналитика наблюдаемы. Указаны версии
+    до и после отката. Повторная проверка покупки успешна, ранее созданный заказ доступен.
+  primarySkill: CI/CD, Helm и GitOps
+  extraSkills:
+  - Kubernetes Administration
+  - Event-Driven Architecture
+  - Интеграционное и контрактное тестирование
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-106
+  title: Проверить сетевые границы после выпуска
+  plannedOn: '2027-04-29'
+  estimateMinutes: 30
+  status: planned
+  type: experiment
+  description: Повтори проверки доступа для фактического приложения с VPN и без него. Сопоставь внешние точки
+    входа, внутреннее разрешение имён и ограничения между сервисами с согласованной схемой.
+  acceptanceCriteria: Для собственных адресов проверены вход приложения, SSH, API кластера, PostgreSQL и RabbitMQ.
+    Нет незапланированного внешнего доступа. Один разрешённый и один запрещённый межсервисный запрос подтверждены
+    наблюдениями.
+  primarySkill: Kubernetes Networking и Storage
+  extraSkills:
+  - Networking, VPN и Firewall
+  - Управление доступом и безопасностью
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-107
+  title: Защитить стенд и проверить замену экземпляра приложения
+  plannedOn: '2027-04-29'
+  estimateMinutes: 60
+  status: planned
+  type: experiment
+  description: Проведи тестовую покупку. На учебном стенде воспроизведи потерю одного экземпляра сервиса без состояния.
+    Проверь восстановление, судьбу заказа и новую покупку. Собери схему, результаты испытаний, стоимость аренды
+    и инструкцию воспроизведения.
+  acceptanceCriteria: Приложи хронологию, время восстановления, состояние заказов и фактические ограничения. Объясни,
+    какие действия пришлось выполнить вручную. Укажи расходы, риски и вопросы для сравнения с Managed Kubernetes
+    в мае.
+  primarySkill: Kubernetes Administration
+  extraSkills:
+  - SRE, Incident Management и Disaster Recovery
+  - Архитектурная документация и ADR
+  - CI/CD, Helm и GitOps
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+assessments:
+- assessedOn: '2027-04-04'
+  kind: question
+  cadence: adhoc
+  prompt: Если первое изменение настройки SSH лишит тебя доступа, какой независимый путь восстановления уже проверен?
+  outcome: ''
+  evidence: ''
+  taskKey: DEV-085
+  results: []
+- assessedOn: '2027-04-11'
+  kind: question
+  cadence: adhoc
+  prompt: Что перестанет работать, если одновременно недоступны ноутбук и VPN? Какие средства восстановления независимы
+    от них?
+  outcome: ''
+  evidence: ''
+  taskKey: DEV-091
+  results: []
+- assessedOn: '2027-04-18'
+  kind: question
+  cadence: adhoc
+  prompt: Какие операции зависят от доступности плоскости управления? Что ты ожидаешь увидеть на работающих узлах
+    при потере связи с ней?
+  outcome: ''
+  evidence: ''
+  taskKey: DEV-097
+  results: []
+- assessedOn: '2027-04-25'
+  kind: question
+  cadence: adhoc
+  prompt: Покажи путь запроса от клиента до приложения. Как отличишь ошибку маршрутизации от отказа приложения
+    или его зависимости?
+  outcome: ''
+  evidence: ''
+  taskKey: DEV-103
+  results: []
+- assessedOn: '2027-04-29'
+  kind: experiment
+  cadence: monthly
+  prompt: Покажи восстановление приложения и путь конкретного заказа. Что подтверждено экспериментом, что произойдёт
+    при потере целого VPS и какие предположения ещё предстоит проверить?
+  outcome: ''
+  evidence: ''
+  taskKey: DEV-107
+  results: []

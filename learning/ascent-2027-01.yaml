@@ -1,0 +1,612 @@
+demo: false
+plan:
+  startsOn: '2027-01-01'
+  endsOn: '2027-06-30'
+  timeZone: Europe/Moscow
+  startGrade: middle
+  targetGrade: middle_plus
+  totalBudgetMinutes: 10140
+months:
+- year: 2027
+  month: 1
+  topic: Архитектура приложения и проектирование БД
+  budgetMinutes: 1560
+- year: 2027
+  month: 2
+  topic: Микросервисная архитектура
+  budgetMinutes: 1560
+- year: 2027
+  month: 3
+  topic: Очереди и распределённые системы
+  budgetMinutes: 1950
+- year: 2027
+  month: 4
+  topic: Собственная инфраструктура и Kubernetes
+  budgetMinutes: 1560
+- year: 2027
+  month: 5
+  topic: Отказоустойчивость, автоматизация и Observability
+  budgetMinutes: 1950
+- year: 2027
+  month: 6
+  topic: Масштабирование и System Design
+  budgetMinutes: 1560
+skills:
+- name: System Design
+  startScore: 3
+  targetScore: 5
+  budgetMinutes: 480
+- name: DDD и моделирование предметной области
+  startScore: 3
+  targetScore: 4
+  budgetMinutes: 300
+- name: Микросервисная архитектура
+  startScore: 3
+  targetScore: 5
+  budgetMinutes: 300
+- name: Архитектурная документация и ADR
+  startScore: 3
+  targetScore: 5
+  budgetMinutes: 180
+- name: Проектирование API и контрактов
+  startScore: 4
+  targetScore: 5
+  budgetMinutes: 240
+- name: Асинхронность и конкурентность
+  startScore: 3
+  targetScore: 5
+  budgetMinutes: 300
+- name: Интеграционное и контрактное тестирование
+  startScore: 3
+  targetScore: 4
+  budgetMinutes: 240
+- name: PostgreSQL и оптимизация запросов
+  startScore: 3
+  targetScore: 5
+  budgetMinutes: 360
+- name: Транзакции, MVCC и блокировки
+  startScore: 3
+  targetScore: 5
+  budgetMinutes: 360
+- name: Репликация и восстановление данных
+  startScore: 2
+  targetScore: 4
+  budgetMinutes: 300
+- name: Redis и стратегии кеширования
+  startScore: 3
+  targetScore: 4
+  budgetMinutes: 180
+- name: Согласованность распределённых данных
+  startScore: 2
+  targetScore: 4
+  budgetMinutes: 360
+- name: Распределённые транзакции и Saga
+  startScore: 1
+  targetScore: 4
+  budgetMinutes: 360
+- name: Transactional Outbox и Inbox
+  startScore: 1
+  targetScore: 4
+  budgetMinutes: 300
+- name: Паттерны отказоустойчивости
+  startScore: 3
+  targetScore: 5
+  budgetMinutes: 300
+- name: RabbitMQ
+  startScore: 2
+  targetScore: 5
+  budgetMinutes: 480
+- name: Event-Driven Architecture
+  startScore: 2
+  targetScore: 5
+  budgetMinutes: 300
+- name: Гарантии доставки и идемпотентность
+  startScore: 2
+  targetScore: 5
+  budgetMinutes: 300
+- name: Retry, DLQ и Backpressure
+  startScore: 2
+  targetScore: 4
+  budgetMinutes: 240
+- name: Linux Administration
+  startScore: 2
+  targetScore: 4
+  budgetMinutes: 300
+- name: Networking, VPN и Firewall
+  startScore: 2
+  targetScore: 4
+  budgetMinutes: 360
+- name: Управление доступом и безопасностью
+  startScore: 2
+  targetScore: 4
+  budgetMinutes: 240
+- name: Kubernetes Administration
+  startScore: 3
+  targetScore: 5
+  budgetMinutes: 540
+- name: Kubernetes Networking и Storage
+  startScore: 2
+  targetScore: 4
+  budgetMinutes: 360
+- name: Infrastructure as Code — Terraform, Ansible
+  startScore: 2
+  targetScore: 4
+  budgetMinutes: 420
+- name: CI/CD, Helm и GitOps
+  startScore: 3
+  targetScore: 5
+  budgetMinutes: 300
+- name: Автоматическое масштабирование — HPA, KEDA
+  startScore: 1
+  targetScore: 4
+  budgetMinutes: 300
+- name: Observability и Distributed Tracing
+  startScore: 3
+  targetScore: 5
+  budgetMinutes: 480
+- name: SRE, Incident Management и Disaster Recovery
+  startScore: 3
+  targetScore: 5
+  budgetMinutes: 480
+- name: Performance Testing и Capacity Planning
+  startScore: 1
+  targetScore: 4
+  budgetMinutes: 480
+tasks:
+- key: DEV-001
+  title: Сформулировать ТЗ на январский MVP
+  plannedOn: '2027-01-05'
+  estimateMinutes: 60
+  status: planned
+  type: design
+  description: Несколько продавцов управляют товарами, ценами и остатками. Покупатель ищет и фильтрует товары,
+    меняет корзину, оформляет один заказ у нескольких продавцов, смотрит и отменяет свои заказы. Продавец видит
+    свои продажи. Цена оформленного заказа сохраняется. Повтор запроса не создаёт дубликат, отмена возвращает
+    остаток. Ограничения — модульный монолит, PostgreSQL, Docker Compose, достаточно API. Платежи, доставка и
+    Kubernetes за рамками января.
+  acceptanceCriteria: Подготовь краткое ТЗ. Для каждого сценария укажи действующее лицо и ожидаемый результат.
+    Открытые вопросы и допущения отдели от требований.
+  primarySkill: System Design
+  extraSkills:
+  - DDD и моделирование предметной области
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-002
+  title: Уточнить язык предметной области
+  plannedOn: '2027-01-06'
+  estimateMinutes: 60
+  status: planned
+  type: theory
+  description: Изучи подход DDD к единому языку. Найди неоднозначные термины в ТЗ и уточни их на примерах покупки
+    у двух продавцов.
+  acceptanceCriteria: Составь словарь и приведи два случая, когда разная трактовка термина меняет результат для
+    покупателя.
+  primarySkill: DDD и моделирование предметной области
+  extraSkills: []
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-003
+  title: Описать путь покупки и отмены
+  plannedOn: '2027-01-07'
+  estimateMinutes: 90
+  status: planned
+  type: design
+  description: Проследи действия обеих сторон от публикации товара до завершения или отмены заказа. Разбери нехватку
+    одной позиции и изменение цены.
+  acceptanceCriteria: Опиши успешный и альтернативные сценарии, допустимые действия и видимые каждой стороне данные.
+    Зафиксируй решения по неоднозначностям.
+  primarySkill: DDD и моделирование предметной области
+  extraSkills:
+  - Согласованность распределённых данных
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-004
+  title: Предложить границы ответственности
+  plannedOn: '2027-01-09'
+  estimateMinutes: 60
+  status: planned
+  type: design
+  description: Предложи два варианта разделения ответственности внутри монолита. Сравни, как каждый повлияет на
+    изменение правил продажи.
+  acceptanceCriteria: Есть схема выбранного варианта, аргументы выбора и хотя бы один недостаток.
+  primarySkill: DDD и моделирование предметной области
+  extraSkills:
+  - System Design
+  - Архитектурная документация и ADR
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-005
+  title: Определить требования к согласованности
+  plannedOn: '2027-01-09'
+  estimateMinutes: 60
+  status: planned
+  type: design
+  description: Разбери одновременно поступившие покупки, повтор отправки и отмену. Укажи, какие расхождения недопустимы
+    и что изменится при будущем разделении приложения.
+  acceptanceCriteria: Каждое правило можно проверить наблюдаемым примером. Описано поведение при нехватке товара
+    у одного из продавцов.
+  primarySkill: Согласованность распределённых данных
+  extraSkills:
+  - Транзакции, MVCC и блокировки
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-006
+  title: Защитить границы MVP
+  plannedOn: '2027-01-10'
+  estimateMinutes: 60
+  status: planned
+  type: review
+  description: Сверь ТЗ и архитектурную схему. Пройди один заказ от запроса до результата и отметь риски. Последние
+    15 минут отведи на самостоятельный ответ.
+  acceptanceCriteria: Подготовь краткое объяснение решения, альтернативы и рисков. Обнови ТЗ по итогам ревью.
+  primarySkill: System Design
+  extraSkills:
+  - DDD и моделирование предметной области
+  - Архитектурная документация и ADR
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-007
+  title: Согласовать контракты покупателя и продавца
+  plannedOn: '2027-01-12'
+  estimateMinutes: 60
+  status: planned
+  type: design
+  description: Опиши внешний интерфейс для всех сценариев ТЗ. Учитывай ошибки, повторы и ограничения доступа.
+  acceptanceCriteria: Приведи примеры входных данных и ответов для успешной покупки, нехватки остатка, повторного
+    запроса и попытки доступа к чужому заказу.
+  primarySkill: Проектирование API и контрактов
+  extraSkills:
+  - DDD и моделирование предметной области
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-008
+  title: Спроектировать хранение данных
+  plannedOn: '2027-01-13'
+  estimateMinutes: 60
+  status: planned
+  type: design
+  description: Самостоятельно выбери представление данных в PostgreSQL. Проверь модель на продаже двух товаров
+    разных продавцов и последующем изменении цен.
+  acceptanceCriteria: Представь схему БД и обоснуй ограничения. По схеме можно восстановить состав и сумму ранее
+    оформленного заказа.
+  primarySkill: PostgreSQL и оптимизация запросов
+  extraSkills:
+  - DDD и моделирование предметной области
+  - Транзакции, MVCC и блокировки
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-009
+  title: Подготовить локальное окружение и данные
+  plannedOn: '2027-01-14'
+  estimateMinutes: 90
+  status: planned
+  type: practice
+  description: Реализуй выбранную модель и подготовь запуск через Docker Compose. Создай воспроизводимый пример
+    с двумя продавцами и несколькими покупателями.
+  acceptanceCriteria: Из чистого окружения по инструкции запускаются приложение и БД. Проверены повторный запуск
+    и сохранность данных.
+  primarySkill: PostgreSQL и оптимизация запросов
+  extraSkills:
+  - System Design
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-010
+  title: Реализовать каталог и операции продавца
+  plannedOn: '2027-01-16'
+  estimateMinutes: 90
+  status: planned
+  type: practice
+  description: Реализуй создание и изменение товаров, цен и остатков, поиск и фильтрацию. Подготовь запросы для
+    последующего сравнения производительности.
+  acceptanceCriteria: Проверь поиск и фильтрацию на тестовых данных. Продавец может изменять только свои товары.
+    Запиши исходные замеры для двух запросов.
+  primarySkill: PostgreSQL и оптимизация запросов
+  extraSkills:
+  - Проектирование API и контрактов
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-011
+  title: Реализовать изменение корзины
+  plannedOn: '2027-01-16'
+  estimateMinutes: 30
+  status: planned
+  type: practice
+  description: Поддержи добавление товаров разных продавцов и изменение количества.
+  acceptanceCriteria: Воспроизводится сценарий с двумя продавцами. Некорректное количество обрабатывается согласно
+    ТЗ.
+  primarySkill: DDD и моделирование предметной области
+  extraSkills:
+  - Проектирование API и контрактов
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-012
+  title: Проверить модель на пограничных сценариях
+  plannedOn: '2027-01-17'
+  estimateMinutes: 60
+  status: planned
+  type: review
+  description: Проверь корзину после изменения цены и остатка. Сопоставь поведение с ТЗ. Отведи 15 минут на проверку
+    знаний.
+  acceptanceCriteria: Отрази найденные расхождения и исправь критичные для оформления заказа. Зафиксируй ожидаемое
+    поведение спорных случаев.
+  primarySkill: DDD и моделирование предметной области
+  extraSkills:
+  - PostgreSQL и оптимизация запросов
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-013
+  title: Исследовать поведение параллельных транзакций
+  plannedOn: '2027-01-19'
+  estimateMinutes: 60
+  status: planned
+  type: theory
+  description: Изучи MVCC, изоляцию и блокировки PostgreSQL. Для двух покупателей последнего товара составь прогноз
+    последовательности наблюдаемых состояний.
+  acceptanceCriteria: Сопоставь хотя бы два возможных режима работы и опиши, какую ошибку нужно исключить.
+  primarySkill: Транзакции, MVCC и блокировки
+  extraSkills:
+  - Асинхронность и конкурентность
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-014
+  title: Определить гарантии оформления заказа
+  plannedOn: '2027-01-20'
+  estimateMinutes: 60
+  status: planned
+  type: design
+  description: Выбери способ обеспечить корректность заказа из нескольких позиций при параллельной работе. Рассмотри
+    сбой посередине операции.
+  acceptanceCriteria: Запиши два варианта, компромиссы и прогноз поведения при конфликте, сбое и повторе.
+  primarySkill: Транзакции, MVCC и блокировки
+  extraSkills:
+  - Согласованность распределённых данных
+  - Асинхронность и конкурентность
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-015
+  title: Реализовать оформление и просмотр заказов
+  plannedOn: '2027-01-21'
+  estimateMinutes: 90
+  status: planned
+  type: practice
+  description: Реализуй покупку у нескольких продавцов и просмотр заказов в рамках полномочий каждой стороны.
+  acceptanceCriteria: Заказ доступен покупателю и соответствующим продавцам в согласованных пределах. Цена сохраняется
+    после изменения каталога. Нехватка товара обрабатывается по ТЗ.
+  primarySkill: Транзакции, MVCC и блокировки
+  extraSkills:
+  - Проектирование API и контрактов
+  - DDD и моделирование предметной области
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-016
+  title: Реализовать отмену заказа
+  plannedOn: '2027-01-23'
+  estimateMinutes: 60
+  status: planned
+  type: practice
+  description: Реализуй отмену и проверь повторную попытку отмены.
+  acceptanceCriteria: После отмены нужное количество вновь доступно. Повтор не меняет остаток второй раз. Чужой
+    заказ отменить нельзя.
+  primarySkill: Транзакции, MVCC и блокировки
+  extraSkills:
+  - Согласованность распределённых данных
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-017
+  title: Обработать повторную отправку покупки
+  plannedOn: '2027-01-23'
+  estimateMinutes: 60
+  status: planned
+  type: practice
+  description: Смоделируй потерю ответа покупателю и повтор исходного запроса. Отличи такой повтор от второй самостоятельной
+    покупки.
+  acceptanceCriteria: При повторе нет лишнего заказа и двойного уменьшения остатка. Отдельная законная покупка
+    проходит при наличии товара.
+  primarySkill: Асинхронность и конкурентность
+  extraSkills:
+  - Транзакции, MVCC и блокировки
+  - Проектирование API и контрактов
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-018
+  title: Воспроизвести конкуренцию за последнюю единицу
+  plannedOn: '2027-01-24'
+  estimateMinutes: 60
+  status: planned
+  type: experiment
+  description: Одновременно отправь два независимых запроса на одну единицу товара. Сравни результат с прогнозом.
+    Отведи 15 минут на объяснение.
+  acceptanceCriteria: Повтори опыт несколько раз. Сохрани условия запуска, ответы и конечное состояние БД. Объясни
+    обнаруженные отклонения.
+  primarySkill: Асинхронность и конкурентность
+  extraSkills:
+  - Транзакции, MVCC и блокировки
+  - Интеграционное и контрактное тестирование
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-019
+  title: Автоматизировать проверку покупки
+  plannedOn: '2027-01-26'
+  estimateMinutes: 60
+  status: planned
+  type: practice
+  description: Подготовь воспроизводимые интеграционные тесты на реальном PostgreSQL для покупки у двух продавцов,
+    изменения цены, отказа и разграничения прав.
+  acceptanceCriteria: Одна команда запускает проверки из известного состояния. Тесты сопоставляют ответы и сохранённые
+    данные.
+  primarySkill: Интеграционное и контрактное тестирование
+  extraSkills:
+  - PostgreSQL и оптимизация запросов
+  - Проектирование API и контрактов
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-020
+  title: Автоматизировать проверки повторов и отмены
+  plannedOn: '2027-01-27'
+  estimateMinutes: 60
+  status: planned
+  type: practice
+  description: Добавь сценарии повторной покупки после потери ответа, повторной отмены и двух конкурирующих покупателей.
+  acceptanceCriteria: Тесты обнаруживают дубли, лишнее изменение остатка и нарушение согласованных правил. Повторный
+    запуск независим от предыдущего.
+  primarySkill: Интеграционное и контрактное тестирование
+  extraSkills:
+  - Асинхронность и конкурентность
+  - Транзакции, MVCC и блокировки
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-021
+  title: Проверить поведение при прерывании покупки
+  plannedOn: '2027-01-28'
+  estimateMinutes: 90
+  status: planned
+  type: experiment
+  description: Выбери способ безопасно прервать оформление многопозиционного заказа в локальном окружении. Проверь
+    состояние после сбоя и повторной попытки.
+  acceptanceCriteria: Опиши точку сбоя, исходные данные, прогноз, факт и вывод. Нет частично созданного заказа
+    или необъяснимого изменения остатков. При исправлении повтори опыт.
+  primarySkill: Транзакции, MVCC и блокировки
+  extraSkills:
+  - Согласованность распределённых данных
+  - Интеграционное и контрактное тестирование
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-022
+  title: Исследовать производительность запросов
+  plannedOn: '2027-01-30'
+  estimateMinutes: 60
+  status: planned
+  type: experiment
+  description: Вернись к двум запросам каталога. Увеличь объём данных, сравни планы выполнения и оцени необходимость
+    оптимизации.
+  acceptanceCriteria: Сохрани объём выборки, планы, измерения и вывод. Обоснуй изменение либо сохранение текущего
+    решения.
+  primarySkill: PostgreSQL и оптимизация запросов
+  extraSkills:
+  - Performance Testing и Capacity Planning
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-023
+  title: Провести испытание «100 покупателей, 10 единиц»
+  plannedOn: '2027-01-30'
+  estimateMinutes: 60
+  status: planned
+  type: experiment
+  description: Запусти одновременно 100 независимых покупателей по одной единице при начальном остатке 10. Исключи
+    посторонние сбои. Повтори на исходных данных.
+  acceptanceCriteria: В каждом запуске 10 успешных заказов и 90 объяснимых отказов, конечный остаток 0. Нет отрицательных
+    остатков, дублей и частичных заказов. Сохрани команду и отчёт.
+  primarySkill: Асинхронность и конкурентность
+  extraSkills:
+  - Интеграционное и контрактное тестирование
+  - Транзакции, MVCC и блокировки
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-024
+  title: Защитить январский MVP и обновить ADR
+  plannedOn: '2027-01-31'
+  estimateMinutes: 60
+  status: planned
+  type: review
+  description: Собери ТЗ, схемы, ADR, инструкцию запуска, результаты тестов и экспериментов. Проведи защиту без
+    подсказок и зафиксируй риски к февралю.
+  acceptanceCriteria: Из документации понятны выбранный вариант, альтернатива и последствия. Отдели подтверждённые
+    гарантии от гипотез. Запиши незакрытые вопросы.
+  primarySkill: Архитектурная документация и ADR
+  extraSkills:
+  - System Design
+  - Транзакции, MVCC и блокировки
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+assessments:
+- assessedOn: '2027-01-10'
+  kind: question
+  cadence: adhoc
+  prompt: Какое изменение бизнес-правил сильнее всего затронет выбранные границы и почему?
+  outcome: ''
+  evidence: ''
+  taskKey: DEV-006
+  results: []
+- assessedOn: '2027-01-17'
+  kind: question
+  cadence: adhoc
+  prompt: Какие правила модели можно проверить до оформления заказа, а какие придётся проверить ещё раз при покупке?
+    Почему?
+  outcome: ''
+  evidence: ''
+  taskKey: DEV-012
+  results: []
+- assessedOn: '2027-01-24'
+  kind: question
+  cadence: adhoc
+  prompt: Почему успешный одиночный тест ещё не доказывает корректность при конкурентном доступе?
+  outcome: ''
+  evidence: ''
+  taskKey: DEV-018
+  results: []
+- assessedOn: '2027-01-30'
+  kind: experiment
+  cadence: monthly
+  prompt: Воспроизведи продажу 10 единиц ста покупателям. Какие данные доказывают корректность каждого запуска
+    и каковы пределы этого доказательства?
+  outcome: ''
+  evidence: ''
+  taskKey: DEV-023
+  results: []
+- assessedOn: '2027-01-31'
+  kind: question
+  cadence: adhoc
+  prompt: Какое решение ты пересмотришь первым при переходе к независимым сервисам и на каких наблюдениях основан
+    выбор?
+  outcome: ''
+  evidence: ''
+  taskKey: DEV-024
+  results: []

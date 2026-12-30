@@ -1,0 +1,543 @@
+demo: false
+tasks:
+- key: DEV-189
+  title: Сформулировать задачу оптимизации для распродажи
+  plannedOn: '2027-08-01'
+  estimateMinutes: 60
+  status: planned
+  type: design
+  description: Заказчик ожидает рост каталога и истории покупок. Бюджет инфраструктуры ограничен июньской сметой.
+    Выбери измеримое ограничение из июльского отчёта. Зафиксируй исходную версию и ограничения учебного стенда.
+  acceptanceCriteria: Есть два пользовательских сценария, цели по задержке и пропускной способности, предел расходов
+    и правила остановки теста. Определи, какие гарантии заказа и июльские SLO нельзя ухудшать.
+  primarySkill: System Design
+  extraSkills:
+  - SRE, Incident Management и Disaster Recovery
+  - Performance Testing и Capacity Planning
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-190
+  title: Воспроизвести базовую нагрузку
+  plannedOn: '2027-08-03'
+  estimateMinutes: 60
+  status: planned
+  type: practice
+  description: На собственном учебном стенде с имитатором оплаты повтори июньский сценарий. Сформируй обычную
+    и увеличенную синтетическую выборки. Зафиксируй число реплик, характеристики узлов, версии, параметры прогрева
+    и генератора.
+  acceptanceCriteria: Сохранены команды и минимум два сопоставимых прогона. Для каждого известны объём выборки,
+    успешные покупки в минуту, p95, p99, ошибки, загрузка CPU и память. Обоснуй допустимый разброс.
+  primarySkill: Performance Testing и Capacity Planning
+  extraSkills:
+  - Observability и Distributed Tracing
+  - Интеграционное и контрактное тестирование
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-191
+  title: Локализовать задержку по профилю приложения
+  plannedOn: '2027-08-04'
+  estimateMinutes: 90
+  status: planned
+  type: experiment
+  description: Сопоставь трассировку медленной операции с профилем CPU, выделением памяти или ожиданием ресурсов
+    в выбранном сервисе. Проверь влияние самого профилирования.
+  acceptanceCriteria: Для двух гипотез укажи наблюдения за и против. Найди участок кода или внешнюю зависимость
+    для проверки. Покажи, что время операции не было посчитано дважды.
+  primarySkill: Performance Testing и Capacity Planning
+  extraSkills:
+  - Observability и Distributed Tracing
+  - Асинхронность и конкурентность
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-192
+  title: Исследовать планы запросов PostgreSQL
+  plannedOn: '2027-08-05'
+  estimateMinutes: 90
+  status: planned
+  type: experiment
+  description: Выбери два запроса из реального пути каталога или истории заказов. На тестовой копии сравни планы
+    и фактическую работу для разных объёмов и распределений данных.
+  acceptanceCriteria: Сохрани обезличенные планы и параметры. Сопоставь оценки с фактическим числом строк, чтениями
+    и временем выполнения. Обоснуй, какой запрос имеет смысл менять первым.
+  primarySkill: PostgreSQL и оптимизация запросов
+  extraSkills:
+  - Performance Testing и Capacity Planning
+  - Observability и Distributed Tracing
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-193
+  title: Проверить выбранную оптимизацию PostgreSQL
+  plannedOn: '2027-08-07'
+  estimateMinutes: 90
+  status: planned
+  type: practice
+  description: Выбери одно изменение для самого значимого запроса. Подготовь способ возврата к исходному состоянию
+    и повтори опыты в тех же условиях.
+  acceptanceCriteria: Проверь равенство результатов на типовых и граничных данных. Сравни задержку, затраты на
+    запись и объём хранения. Обоснуй сохранение изменения или откат.
+  primarySkill: PostgreSQL и оптимизация запросов
+  extraSkills:
+  - Интеграционное и контрактное тестирование
+  - Performance Testing и Capacity Planning
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-194
+  title: Измерить влияние конкурентности на пул БД
+  plannedOn: '2027-08-07'
+  estimateMinutes: 60
+  status: planned
+  type: experiment
+  description: Измени только параллелизм обработчиков. Сопоставь ожидание подключения, время запроса и скорость
+    завершения заказов. Соблюдай границы стенда.
+  acceptanceCriteria: Сравни две конфигурации. Покажи, где образуется ожидание и как оно влияет на покупателя.
+    Верни стабильные параметры.
+  primarySkill: Асинхронность и конкурентность
+  extraSkills:
+  - PostgreSQL и оптимизация запросов
+  - RabbitMQ
+  - Performance Testing и Capacity Planning
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-195
+  title: Проверить эффект на полном пути покупки
+  plannedOn: '2027-08-08'
+  estimateMinutes: 60
+  status: planned
+  type: review
+  description: Повтори базовую нагрузку на исходной и выбранной версиях. Сопоставь результат запроса, сервиса
+    и всей операции.
+  acceptanceCriteria: Представь сравнимые замеры и вывод с учётом разброса. Отдельно отметь, где улучшение пока
+    не доказано.
+  primarySkill: Performance Testing и Capacity Planning
+  extraSkills:
+  - PostgreSQL и оптимизация запросов
+  - System Design
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-196
+  title: Определить границы кеширования
+  plannedOn: '2027-08-10'
+  estimateMinutes: 60
+  status: planned
+  type: design
+  description: Выбери данные маркетплейса, для которых кеш может принести пользу. Сравни две стратегии обновления
+    при изменении цены или остатка. Реши, где устаревшие данные недопустимы.
+  acceptanceCriteria: Запиши владельца каждого значения, допустимую давность, критерии актуальности, оценку памяти
+    и прогноз эффекта. Назови сценарий, в котором кеш лучше отключить.
+  primarySkill: Redis и стратегии кеширования
+  extraSkills:
+  - Согласованность распределённых данных
+  - System Design
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-197
+  title: Реализовать эксперимент с Redis
+  plannedOn: '2027-08-11'
+  estimateMinutes: 90
+  status: planned
+  type: practice
+  description: Подключи Redis к выбранной операции чтения. Предусмотри возможность вернуться к исходному варианту
+    и собрать данные о попаданиях, промахах и нагрузке на БД.
+  acceptanceCriteria: На одном наборе данных сравни ответы с кешем и без него. Покажи обновление значения после
+    изменения товара и отсутствие смешения данных разных пользователей.
+  primarySkill: Redis и стратегии кеширования
+  extraSkills:
+  - PostgreSQL и оптимизация запросов
+  - Интеграционное и контрактное тестирование
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-198
+  title: Проверить холодный и прогретый кеш
+  plannedOn: '2027-08-12'
+  estimateMinutes: 90
+  status: planned
+  type: experiment
+  description: Сравни режимы без кеша, с холодным и прогретым кешем на одинаковой последовательности запросов.
+    Добавь серию обращений к одному популярному товару.
+  acceptanceCriteria: Для каждого режима укажи p95, обращения к PostgreSQL, расход памяти и долю попаданий, где
+    она применима. Объясни эффект одновременных промахов и предел полезности кеша.
+  primarySkill: Redis и стратегии кеширования
+  extraSkills:
+  - Performance Testing и Capacity Planning
+  - Асинхронность и конкурентность
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-199
+  title: Проверить изменение цены и последнего остатка
+  plannedOn: '2027-08-14'
+  estimateMinutes: 60
+  status: planned
+  type: experiment
+  description: Смоделируй смену цены между просмотром и оформлением заказа, а затем одновременную покупку последней
+    единицы. Сравни поведение с январскими правилами.
+  acceptanceCriteria: Покажи цену в каталоге, цену подтверждённой покупки, сохранённый заказ и итоговый остаток.
+    Нет перепродажи, исторические цены не изменились. Добавь воспроизводимую регрессионную проверку.
+  primarySkill: Согласованность распределённых данных
+  extraSkills:
+  - Redis и стратегии кеширования
+  - Транзакции, MVCC и блокировки
+  - Интеграционное и контрактное тестирование
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-200
+  title: Проверить поведение при отказе Redis
+  plannedOn: '2027-08-14'
+  estimateMinutes: 90
+  status: planned
+  type: experiment
+  description: Отключи только тестовый кеш. Измерь влияние на каталог, базу и оформление заказов. Восстанови кеш
+    и проследи возврат к штатным показателям.
+  acceptanceCriteria: Зафиксированы время обнаружения и восстановления, ошибки, нагрузка на БД и судьба принятых
+    заказов. Сопоставь поведение с SLO и объясни, что изменишь при нарушении.
+  primarySkill: Паттерны отказоустойчивости
+  extraSkills:
+  - Redis и стратегии кеширования
+  - SRE, Incident Management и Disaster Recovery
+  - Observability и Distributed Tracing
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-201
+  title: Принять решение о внедрении кеша
+  plannedOn: '2027-08-15'
+  estimateMinutes: 60
+  status: planned
+  type: review
+  description: Сопоставь выгоду на чтении с расходами памяти, риском устаревания и сложностью эксплуатации. Выбери
+    режим для итогового испытания.
+  acceptanceCriteria: Есть решение с числовыми аргументами, критериями отключения и вариантом возврата. Отрицательный
+    результат эксперимента допустим.
+  primarySkill: Redis и стратегии кеширования
+  extraSkills:
+  - System Design
+  - Performance Testing и Capacity Planning
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-202
+  title: Сравнить партиционирование и шардирование
+  plannedOn: '2027-08-17'
+  estimateMinutes: 60
+  status: planned
+  type: theory
+  description: Изучи различия подходов на примере истории заказов. Определи, какую проблему нужно решить при росте
+    данных в десять раз и когда достаточно текущей схемы.
+  acceptanceCriteria: Сравни варианты по чтению, записи, ограничениям уникальности, обслуживанию, отказам и миграции.
+    Сформулируй проверяемую гипотезу для локального опыта.
+  primarySkill: PostgreSQL и оптимизация запросов
+  extraSkills:
+  - System Design
+  - Согласованность распределённых данных
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-203
+  title: Подготовить альтернативную структуру хранения
+  plannedOn: '2027-08-18'
+  estimateMinutes: 90
+  status: planned
+  type: practice
+  description: На отдельной синтетической копии спроектируй и реализуй вариант партиционирования. Сохрани исходную
+    структуру для сравнения. Подбери набор запросов с разной избирательностью.
+  acceptanceCriteria: Есть воспроизводимый сценарий подготовки обеих структур. Число записей, контрольные суммы
+    покупок и выборки на границах разделов совпадают.
+  primarySkill: PostgreSQL и оптимизация запросов
+  extraSkills:
+  - Интеграционное и контрактное тестирование
+  - Performance Testing и Capacity Planning
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-204
+  title: Измерить эффект партиционирования
+  plannedOn: '2027-08-19'
+  estimateMinutes: 90
+  status: planned
+  type: experiment
+  description: Сравни обе структуры при чтении истории одного покупателя, построении отчёта за период и добавлении
+    заказов. Проверь, какие разделы реально участвуют в запросах.
+  acceptanceCriteria: Сохрани планы и результаты измерений. Укажи стоимость обслуживания и случай, где новый вариант
+    не дал выигрыша либо его ещё не удалось проверить.
+  primarySkill: PostgreSQL и оптимизация запросов
+  extraSkills:
+  - Performance Testing и Capacity Planning
+  - System Design
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-205
+  title: Защитить стратегию шардирования на бумаге
+  plannedOn: '2027-08-21'
+  estimateMinutes: 90
+  status: planned
+  type: design
+  description: Сравни два способа распределить данные по узлам. Смоделируй распределение на тестовой выборке с
+    крупным продавцом. Разбери заказ на нескольких продавцов, рост числа узлов и отказ части хранилища. Разворачивать
+    новый кластер не требуется.
+  acceptanceCriteria: Есть расчёт перекоса, примеры межузловых операций и оценка объёма перемещаемых данных. Определи
+    измеримый порог перехода и условия сохранения единой БД.
+  primarySkill: System Design
+  extraSkills:
+  - PostgreSQL и оптимизация запросов
+  - Согласованность распределённых данных
+  - Распределённые транзакции и Saga
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-206
+  title: Сократить издержки межсервисного взаимодействия
+  plannedOn: '2027-08-21'
+  estimateMinutes: 60
+  status: planned
+  type: practice
+  description: По трассировке одной покупки выбери источник лишних вызовов или ожидания. Реализуй один обратимый
+    вариант оптимизации без нарушения владения данными.
+  acceptanceCriteria: Сравни количество вызовов, переданные данные и время на критическом пути. Сохрани результаты
+    проверки контракта и поведение при частичном отказе.
+  primarySkill: Микросервисная архитектура
+  extraSkills:
+  - Проектирование API и контрактов
+  - Observability и Distributed Tracing
+  - Паттерны отказоустойчивости
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-207
+  title: Проверить устойчивость изменённого пути заказа
+  plannedOn: '2027-08-22'
+  estimateMinutes: 60
+  status: planned
+  type: review
+  description: Повтори два мартовских сценария на изменённой версии — повтор доставки и нарушение порядка событий.
+    Прими решение о сохранении оптимизации.
+  acceptanceCriteria: Сопоставь число доставок с бизнес-эффектами, состояние заказа и остаток. При регрессии верни
+    исходную версию и укажи причину.
+  primarySkill: Микросервисная архитектура
+  extraSkills:
+  - Гарантии доставки и идемпотентность
+  - Согласованность распределённых данных
+  - Интеграционное и контрактное тестирование
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-208
+  title: Подготовить итоговое решение для заказчика
+  plannedOn: '2027-08-24'
+  estimateMinutes: 60
+  status: planned
+  type: design
+  description: Собери прогноз для обычной нагрузки, распродажи и роста истории заказов. Сопоставь текущую архитектуру,
+    вариант с оптимизациями и следующий шаг при исчерпании ресурсов.
+  acceptanceCriteria: У каждого варианта определены ограничения, стоимость, отказоустойчивость и критерии перехода.
+    Отдели экспериментальные данные от прогнозов.
+  primarySkill: System Design
+  extraSkills:
+  - Performance Testing и Capacity Planning
+  - SRE, Incident Management и Disaster Recovery
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-209
+  title: Актуализировать архитектурную документацию
+  plannedOn: '2027-08-25'
+  estimateMinutes: 90
+  status: planned
+  type: practice
+  description: Сверь диаграммы C4, путь заказа, контракты событий, владельцев данных и размещение сервисов с текущей
+    версией проекта. Обнови ADR и ссылки на отчёты за восемь месяцев.
+  acceptanceCriteria: По документации можно пройти от запроса до платежа и уведомления, найти границы отказов
+    и понять причины ключевых решений. Устаревшие схемы помечены, секреты отсутствуют.
+  primarySkill: Архитектурная документация и ADR
+  extraSkills:
+  - System Design
+  - Event-Driven Architecture
+  - Kubernetes Administration
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-210
+  title: Подготовить воспроизводимую итоговую проверку
+  plannedOn: '2027-08-26'
+  estimateMinutes: 90
+  status: planned
+  type: practice
+  description: В чистом учебном окружении проверь запуск по инструкции. Собери контрольные сценарии за январь–июль,
+    включая последнюю единицу товара, повтор оплаты, сбой обработчика и восстановление зависимости.
+  acceptanceCriteria: Для каждого сценария заданы исходные данные, команда запуска, ожидаемый результат и фактический
+    итог. Укажи версию кода и отдельно отметь пропуски либо дефекты.
+  primarySkill: Интеграционное и контрактное тестирование
+  extraSkills:
+  - Гарантии доставки и идемпотентность
+  - Транзакции, MVCC и блокировки
+  - SRE, Incident Management и Disaster Recovery
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-211
+  title: Провести итоговую распродажу
+  plannedOn: '2027-08-28'
+  estimateMinutes: 90
+  status: planned
+  type: experiment
+  description: Сравни исходную августовскую версию и финального кандидата на одном профиле. Если безопасно для
+    учебного стенда, воспроизведи июньский пятикратный пик. Дождись обработки принятых заказов или установленного
+    предела времени.
+  acceptanceCriteria: Сравни p95, p99, ошибки, пропускную способность, незавершённые заказы и расходы на тысячу
+    покупок. Проверь отсутствие дублей и отрицательных остатков. Зафиксируй исходные данные и ограничения сравнения.
+  primarySkill: Performance Testing и Capacity Planning
+  extraSkills:
+  - Observability и Distributed Tracing
+  - Автоматическое масштабирование — HPA, KEDA
+  - Согласованность распределённых данных
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-212
+  title: Проверить готовность к откату
+  plannedOn: '2027-08-28'
+  estimateMinutes: 60
+  status: planned
+  type: experiment
+  description: На изолированной копии выполни обратимый переход к предыдущей совместимой версии после новых покупок.
+    Проверь поведение данных и фоновых операций.
+  acceptanceCriteria: Показаны длительность возврата, судьба новых заказов, отсутствие повторных списаний и состояние
+    очереди. Сопоставь результат с июльскими целями восстановления.
+  primarySkill: SRE, Incident Management и Disaster Recovery
+  extraSkills:
+  - CI/CD, Helm и GitOps
+  - Репликация и восстановление данных
+  - Гарантии доставки и идемпотентность
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-213
+  title: Подготовить пакет доказательств к защите
+  plannedOn: '2027-08-29'
+  estimateMinutes: 60
+  status: planned
+  type: review
+  description: Собери по каждому из восьми месяцев одну ссылку на наиболее показательное решение или эксперимент.
+    Для 30 компетенций отметь, где есть подтверждения, а где остались пробелы.
+  acceptanceCriteria: Готова краткая записка заказчику с рекомендацией, рисками и стоимостью. Для технической
+    защиты доступны схемы, протоколы испытаний и воспроизводимые примеры. Оценки заранее не проставлены.
+  primarySkill: Архитектурная документация и ADR
+  extraSkills:
+  - System Design
+  - SRE, Incident Management и Disaster Recovery
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-214
+  title: Защитить проект и провести итоговую переоценку
+  plannedOn: '2027-08-31'
+  estimateMinutes: 90
+  status: planned
+  type: review
+  description: Проведи защиту с интервьюером без AI-подсказок при ответах. Отведи 20 минут на архитектуру, 25
+    на демонстрацию, 30 на новую ситуацию от интервьюера и 15 на обратную связь. Сравни подтверждённые навыки
+    со стартовой матрицей.
+  acceptanceCriteria: В Ascent внесены только обоснованные результатами проверки баллы. Отдельно сформулируй вывод
+    о готовности к Middle+, приведи доказательства и ограничения. Определи три ближайшие цели с критериями проверки.
+  primarySkill: System Design
+  extraSkills:
+  - Микросервисная архитектура
+  - PostgreSQL и оптимизация запросов
+  - Согласованность распределённых данных
+  - RabbitMQ
+  - Kubernetes Administration
+  - Infrastructure as Code — Terraform, Ansible
+  - SRE, Incident Management и Disaster Recovery
+  - Performance Testing и Capacity Planning
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+assessments:
+- assessedOn: '2027-08-08'
+  kind: question
+  cadence: adhoc
+  prompt: Почему ускорение отдельного SQL-запроса могло не изменить p95 оформления заказа? Ответь по своим измерениям.
+  outcome: ''
+  evidence: ''
+  taskKey: DEV-195
+  results: []
+- assessedOn: '2027-08-15'
+  kind: question
+  cadence: adhoc
+  prompt: При каком изменении профиля запросов твоё решение о Redis перестанет быть выгодным? Обоснуй по данным
+    стенда.
+  outcome: ''
+  evidence: ''
+  taskKey: DEV-201
+  results: []
+- assessedOn: '2027-08-22'
+  kind: question
+  cadence: adhoc
+  prompt: Как изменились гарантии согласованности и границы отказа после оптимизации? Покажи доказательство для
+    одного бизнес-инварианта.
+  outcome: ''
+  evidence: ''
+  taskKey: DEV-207
+  results: []
+- assessedOn: '2027-08-28'
+  kind: experiment
+  cadence: monthly
+  prompt: Какие обещания заказчику подтверждены итоговым испытанием? Покажи данные и объясни границу применимости
+    каждого вывода.
+  outcome: ''
+  evidence: ''
+  taskKey: DEV-211
+  results: []
+- assessedOn: '2027-08-29'
+  kind: question
+  cadence: adhoc
+  prompt: Какой первоначальный выбор ты пересмотрел после экспериментов и какое наблюдение оказалось решающим?
+  outcome: ''
+  evidence: ''
+  taskKey: DEV-213
+  results: []
+- assessedOn: '2027-08-31'
+  kind: question
+  cadence: adhoc
+  prompt: Итоговая защита января–августа. Интервьюер выбирает незнакомое изменение требований или отказ системы.
+    Оцениваются самостоятельность решения, обоснование компромиссов, корректность данных и доказательства из проекта.
+  outcome: ''
+  evidence: ''
+  taskKey: DEV-214
+  results: []

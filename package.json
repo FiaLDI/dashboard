@@ -1,0 +1,30 @@
+{
+  "name": "dashboard",
+  "private": true,
+  "packageManager": "pnpm@11.18.0",
+  "engines": {
+    "node": ">=22.18.0",
+    "pnpm": ">=11"
+  },
+  "scripts": {
+    "prepare": "husky",
+    "lint": "pnpm --filter tracker lint",
+    "typecheck": "pnpm --filter tracker typecheck",
+    "test": "pnpm --filter tracker test",
+    "test:integration": "pnpm --filter tracker test:integration",
+    "test:e2e": "pnpm --filter tracker test:e2e",
+    "build": "pnpm --filter tracker build",
+    "seed": "pnpm --filter tracker seed",
+    "seed:demo": "pnpm --filter tracker seed:demo",
+    "import:yaml": "pnpm --filter tracker import:yaml"
+  },
+  "devDependencies": {
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.1"
+  },
+  "lint-staged": {
+    "apps/tracker/**/*.{js,jsx,ts,tsx,mjs,cjs}": [
+      "pnpm --filter tracker exec eslint --max-warnings=0 --no-warn-ignored"
+    ]
+  }
+}

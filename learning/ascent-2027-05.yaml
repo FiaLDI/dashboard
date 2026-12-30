@@ -1,0 +1,557 @@
+demo: false
+tasks:
+- key: DEV-108
+  title: Определить цель миграции в Managed Kubernetes
+  plannedOn: '2027-05-01'
+  estimateMinutes: 60
+  status: planned
+  type: design
+  description: Заказчик хочет сократить время на обслуживание кластера, сохранив возможность вернуться на VPS.
+    Сопоставь обязанности команды и провайдера на примере апрельского стенда. Используй только учебные данные
+    и имитатор платежей.
+  acceptanceCriteria: Есть список переносимых компонентов, зависимостей от VPS и обязанностей команды. Укажи измеримые
+    критерии успеха, допустимый простой, предел потери данных и условия отмены перехода.
+  primarySkill: System Design
+  extraSkills:
+  - Kubernetes Administration
+  - SRE, Incident Management и Disaster Recovery
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-109
+  title: Выбрать провайдера и ограничить расходы
+  plannedOn: '2027-05-01'
+  estimateMinutes: 60
+  status: planned
+  type: design
+  description: Сравни две доступные конфигурации Managed Kubernetes по документации и тарифам на день работы.
+    Учти плату за управление, узлы, диски, сетевые адреса, балансировщик, трафик и параллельную аренду VPS. Пока
+    ничего не создавай.
+  acceptanceCriteria: Есть датированная смета на опыт и месяц, лимит расходов и время удаления ресурсов. Проверь
+    доступность региона, квоты и порядок остановки начислений. При превышении лимита пересмотри стенд до запуска.
+  primarySkill: Kubernetes Administration
+  extraSkills:
+  - System Design
+  - Infrastructure as Code — Terraform, Ansible
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-110
+  title: Проверить переносимость апрельского стенда
+  plannedOn: '2027-05-02'
+  estimateMinutes: 60
+  status: planned
+  type: review
+  description: Сопоставь апрельские манифесты с выбранной платформой. Отдельно проверь точку входа, диски, сетевую
+    изоляцию, версии и права.
+  acceptanceCriteria: Составь перечень переносимых настроек и зависимостей от конкретного облака. У каждого риска
+    есть способ проверки и критерий отказа от миграции.
+  primarySkill: Kubernetes Administration
+  extraSkills:
+  - Kubernetes Networking и Storage
+  - CI/CD, Helm и GitOps
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-111
+  title: Исследовать жизненный цикл Terraform
+  plannedOn: '2027-05-04'
+  estimateMinutes: 60
+  status: planned
+  type: theory
+  description: Изучи связь конфигурации, состояния и фактических ресурсов. На локальном учебном примере предскажи
+    результат создания, изменения, замены и удаления ресурса.
+  acceptanceCriteria: Сравни прогноз с планами изменений. Объясни, откуда Terraform узнаёт, каким объектом он
+    управляет, и где проходит граница с Ansible.
+  primarySkill: Infrastructure as Code — Terraform, Ansible
+  extraSkills:
+  - Управление доступом и безопасностью
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-112
+  title: Подготовить Terraform в монорепозитории
+  plannedOn: '2027-05-05'
+  estimateMinutes: 90
+  status: planned
+  type: practice
+  description: Организуй код для изолированного учебного окружения. Определи способ хранения и восстановления
+    состояния, разграничения окружений и предотвращения одновременных изменений.
+  acceptanceCriteria: Из чистой копии проходят форматирование и проверка конфигурации. На локальном примере продемонстрируй
+    второй запуск без изменений и восстановление копии состояния. В Git нет рабочих файлов состояния и сохранённых
+    планов.
+  primarySkill: Infrastructure as Code — Terraform, Ansible
+  extraSkills:
+  - Управление доступом и безопасностью
+  - SRE, Incident Management и Disaster Recovery
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-113
+  title: Спроектировать облачную сеть и доступ с VPS
+  plannedOn: '2027-05-06'
+  estimateMinutes: 90
+  status: planned
+  type: design
+  description: Определи адреса, маршруты и разрешённые соединения для администратора, API кластера, приложения
+    и канала переноса данных. Проверь пересечения с апрельскими диапазонами WireGuard, Pod и Service.
+  acceptanceCriteria: На схеме обозначены доверенные границы, публичная точка входа и путь миграции. Составлена
+    матрица разрешённых и запрещённых соединений для обоих кластеров.
+  primarySkill: Networking, VPN и Firewall
+  extraSkills:
+  - Управление доступом и безопасностью
+  - Kubernetes Networking и Storage
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-114
+  title: Описать сеть и зависимости кластера в Terraform
+  plannedOn: '2027-05-08'
+  estimateMinutes: 90
+  status: planned
+  type: practice
+  description: Реализуй выбранный сетевой проект. Раздели новые ресурсы и существующую инфраструктуру. Получи
+    предварительный план без применения.
+  acceptanceCriteria: Сопоставь план со схемой и сметой. Апрельские VPS не затрагиваются. Для каждого нового платного
+    объекта понятны назначение и порядок удаления.
+  primarySkill: Infrastructure as Code — Terraform, Ansible
+  extraSkills:
+  - Networking, VPN и Firewall
+  - Управление доступом и безопасностью
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-115
+  title: Разграничить права и секреты двух окружений
+  plannedOn: '2027-05-08'
+  estimateMinutes: 60
+  status: planned
+  type: design
+  description: Определи права оператора, CI, Argo CD и приложения. Выбери способ доставки секретов в кластер с
+    учётом апрельского Ansible Vault. Укажи, какие данные нельзя публиковать.
+  acceptanceCriteria: Подготовь матрицу прав, порядок выдачи, отзыва и ротации. Проверь на учебном значении, что
+    оно не попадает в Git, вывод CI и открытые артефакты.
+  primarySkill: Управление доступом и безопасностью
+  extraSkills:
+  - Infrastructure as Code — Terraform, Ansible
+  - CI/CD, Helm и GitOps
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-116
+  title: Обнаружить расхождение между кодом и окружением
+  plannedOn: '2027-05-09'
+  estimateMinutes: 60
+  status: planned
+  type: experiment
+  description: На изолированном локальном примере внеси обратимое изменение вне Terraform. Определи, когда его
+    нужно сохранить, а когда отменить.
+  acceptanceCriteria: Сохрани обезличенное сравнение до и после. После выбранного действия повторная проверка
+    не показывает неожиданных изменений.
+  primarySkill: Infrastructure as Code — Terraform, Ansible
+  extraSkills:
+  - Архитектурная документация и ADR
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-117
+  title: Выбрать конфигурацию управляемого кластера
+  plannedOn: '2027-05-11'
+  estimateMinutes: 60
+  status: planned
+  type: design
+  description: По апрельским замерам определи минимальную рабочую конфигурацию узлов. Проверь совместимость обязательных
+    компонентов и ограничения выбранного провайдера.
+  acceptanceCriteria: Обоснуй размеры и число узлов. Укажи, что произойдёт при потере одного узла и какие ограничения
+    ты принимаешь для учебного стенда.
+  primarySkill: Kubernetes Administration
+  extraSkills:
+  - System Design
+  - Kubernetes Networking и Storage
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-118
+  title: Описать Managed Kubernetes и рабочие узлы
+  plannedOn: '2027-05-12'
+  estimateMinutes: 90
+  status: planned
+  type: practice
+  description: Добавь в Terraform кластер и необходимые зависимости. Предусмотри повторное создание окружения.
+    Не запускай платный стенд до проверки готовности к переносу.
+  acceptanceCriteria: Получен план создания из чистой копии. Перечень ресурсов и стоимость сверены с лимитом.
+    Зафиксированы версии и ручные действия вне Terraform.
+  primarySkill: Infrastructure as Code — Terraform, Ansible
+  extraSkills:
+  - Kubernetes Administration
+  - Networking, VPN и Firewall
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-119
+  title: Подготовить Helm-релиз для двух кластеров
+  plannedOn: '2027-05-13'
+  estimateMinutes: 90
+  status: planned
+  type: practice
+  description: Адаптируй апрельский релиз так, чтобы один выпуск маркетплейса можно было проверить на VPS и в
+    облаке. Выбери способ разделения общих параметров и различий окружений.
+  acceptanceCriteria: Проверь оба варианта рендеринга. Сравни используемые образы, адреса, классы хранения и настройки
+    входа. На VPS проходит контрольная покупка.
+  primarySkill: CI/CD, Helm и GitOps
+  extraSkills:
+  - Kubernetes Networking и Storage
+  - Управление доступом и безопасностью
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-120
+  title: Автоматизировать проверку и сборку выпуска
+  plannedOn: '2027-05-15'
+  estimateMinutes: 90
+  status: planned
+  type: practice
+  description: Добавь в существующий CI проверку Terraform и Helm, тесты приложения и сборку воспроизводимого
+    выпуска. Раздели проверку изменений и применение к окружению.
+  acceptanceCriteria: Ошибочное изменение останавливается до выкладки. Для успешного запуска можно установить
+    исходный коммит и конкретный образ. Повторная сборка не влияет на работающий стенд.
+  primarySkill: CI/CD, Helm и GitOps
+  extraSkills:
+  - Infrastructure as Code — Terraform, Ansible
+  - Интеграционное и контрактное тестирование
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-121
+  title: Спроектировать доставку через Argo CD
+  plannedOn: '2027-05-15'
+  estimateMinutes: 60
+  status: planned
+  type: design
+  description: Определи, какая часть монорепозитория задаёт состояние каждого окружения. Раздели ответственность
+    CI, Terraform и Argo CD. Предусмотри отмену выпуска.
+  acceptanceCriteria: Покажи путь от PR до релиза и возврата предыдущей версии. У каждого ресурса один ответственный
+    механизм управления. Исключено случайное применение облачной конфигурации к VPS.
+  primarySkill: CI/CD, Helm и GitOps
+  extraSkills:
+  - Infrastructure as Code — Terraform, Ansible
+  - Архитектурная документация и ADR
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-122
+  title: Проверить GitOps на апрельском стенде
+  plannedOn: '2027-05-16'
+  estimateMinutes: 60
+  status: planned
+  type: experiment
+  description: Установи Argo CD или используй готовый экземпляр. В отдельном учебном пространстве имён проверь
+    доставку тестового релиза, контролируемое расхождение и возврат версии.
+  acceptanceCriteria: Покажи связь между коммитом и состоянием приложения. Зафиксируй обнаружение расхождения
+    и поведение выбранной политики. Основной маркетплейс продолжает работать.
+  primarySkill: CI/CD, Helm и GitOps
+  extraSkills:
+  - Kubernetes Administration
+  - Управление доступом и безопасностью
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-123
+  title: Подготовить сценарий переноса и возврата на VPS
+  plannedOn: '2027-05-18'
+  estimateMinutes: 60
+  status: planned
+  type: design
+  description: Определи последовательность работы с PostgreSQL, RabbitMQ, файлами и незавершёнными заказами. Обозначь
+    момент смены источника данных, допустимую паузу записи и судьбу операций, принятых после переключения.
+  acceptanceCriteria: Есть пошаговый план с точками остановки, критериями возврата и способом сверить каждую тестовую
+    операцию. Исключена независимая запись в два расходящихся окружения.
+  primarySkill: SRE, Incident Management и Disaster Recovery
+  extraSkills:
+  - Репликация и восстановление данных
+  - Согласованность распределённых данных
+  - RabbitMQ
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-124
+  title: Отрепетировать перенос данных без аренды облака
+  plannedOn: '2027-05-19'
+  estimateMinutes: 90
+  status: planned
+  type: experiment
+  description: На изолированной копии восстанови учебные данные апрельского проекта. Включи завершённый заказ,
+    незавершённую покупку и отмену. Проверь судьбу фоновых операций.
+  acceptanceCriteria: Измерены длительность и объём переноса. Сверены идентификаторы заказов, остатки и платежи.
+    Подготовлен повторяемый набор для испытания облака. Исходные данные VPS сохранены.
+  primarySkill: Репликация и восстановление данных
+  extraSkills:
+  - SRE, Incident Management и Disaster Recovery
+  - RabbitMQ
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-125
+  title: Создать облачный стенд через Terraform
+  plannedOn: '2027-05-20'
+  estimateMinutes: 90
+  status: planned
+  type: practice
+  description: Перед применением повторно проверь текущую стоимость, лимит и срок аренды. Создай только согласованные
+    учебные ресурсы в отдельном окружении. Установи напоминание об их удалении в пределах выбранного бюджета.
+  acceptanceCriteria: Кластер доступен по предусмотренному пути. Узлы готовы, повторный план не содержит неожиданных
+    изменений. Сверены фактические ресурсы и расходы. Если запуск дольше занятия, запиши время ожидания отдельно.
+  primarySkill: Infrastructure as Code — Terraform, Ansible
+  extraSkills:
+  - Kubernetes Administration
+  - Управление доступом и безопасностью
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-126
+  title: Проверить облачный балансировщик и сетевую изоляцию
+  plannedOn: '2027-05-22'
+  estimateMinutes: 60
+  status: planned
+  type: practice
+  description: Разверни тестовую точку входа. Проверь маршрут до приложения, разрешённые пути и ограничения из
+    матрицы. Сравни с апрельским кластером.
+  acceptanceCriteria: На собственном стенде подтверждены предусмотренный доступ клиента и ограничения для БД,
+    брокера и администрирования. Запиши время готовности балансировщика и связанные расходы.
+  primarySkill: Kubernetes Networking и Storage
+  extraSkills:
+  - Networking, VPN и Firewall
+  - Управление доступом и безопасностью
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-127
+  title: Проверить облачное хранилище
+  plannedOn: '2027-05-22'
+  estimateMinutes: 60
+  status: planned
+  type: experiment
+  description: Используй тестовый том с контрольными данными. Проверь сохранность при пересоздании Pod и выясни,
+    что произойдёт с диском после удаления связанного ресурса.
+  acceptanceCriteria: Сравни содержимое до и после. Запиши ограничения размещения, процедуру восстановления и
+    фактическую судьбу тестового диска. Не затрагивай исходное хранилище.
+  primarySkill: Kubernetes Networking и Storage
+  extraSkills:
+  - Репликация и восстановление данных
+  - Kubernetes Administration
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-128
+  title: Проверить выдачу и отзыв доступа
+  plannedOn: '2027-05-22'
+  estimateMinutes: 30
+  status: planned
+  type: practice
+  description: Примени выбранное разделение прав на учебном окружении. Проверь замену одного тестового секрета
+    и отзыв временного доступа.
+  acceptanceCriteria: Разрешённое действие проходит, запрещённое отклонено. Новое значение работает, отозванный
+    доступ больше не действует. В отчёте нет секретов.
+  primarySkill: Управление доступом и безопасностью
+  extraSkills:
+  - CI/CD, Helm и GitOps
+  - Kubernetes Administration
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-129
+  title: Выпустить маркетплейс в облаке через Argo CD
+  plannedOn: '2027-05-23'
+  estimateMinutes: 60
+  status: planned
+  type: practice
+  description: Разверни ту же версию, что работает на VPS, с изолированными тестовыми данными. До переключения
+    проверь API, оплату через имитатор и асинхронных получателей.
+  acceptanceCriteria: Видны версия, целевой кластер и статус синхронизации. Контрольный заказ проходит до конечного
+    состояния. Облачные обработчики не читают рабочую очередь апрельского стенда.
+  primarySkill: CI/CD, Helm и GitOps
+  extraSkills:
+  - Kubernetes Administration
+  - Kubernetes Networking и Storage
+  - Интеграционное и контрактное тестирование
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-130
+  title: Настроить контрольные показатели миграции
+  plannedOn: '2027-05-25'
+  estimateMinutes: 60
+  status: planned
+  type: practice
+  description: Сравни одинаковые запросы и покупки на двух стендах. Собери минимум данных для принятия решения
+    о переключении и возврате.
+  acceptanceCriteria: Для обоих кластеров видны ошибки, время ответа, готовность компонентов и накопление необработанных
+    операций. До опыта запиши пороги остановки и исходные значения.
+  primarySkill: Observability и Distributed Tracing
+  extraSkills:
+  - SRE, Incident Management и Disaster Recovery
+  - Performance Testing и Capacity Planning
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-131
+  title: Перенести контрольный набор в Managed Kubernetes
+  plannedOn: '2027-05-26'
+  estimateMinutes: 90
+  status: planned
+  type: practice
+  description: Выполни план переноса с VPS на изолированный облачный стенд. Используй зафиксированный набор заказов,
+    включая операции в процессе. Сохрани исходную копию для возврата.
+  acceptanceCriteria: Сверь заказы, оплаты, остатки, связанные файлы при их наличии и незавершённые операции.
+    Зафиксируй время и каждое расхождение. При нарушении критериев останови переключение.
+  primarySkill: Репликация и восстановление данных
+  extraSkills:
+  - Согласованность распределённых данных
+  - RabbitMQ
+  - SRE, Incident Management и Disaster Recovery
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-132
+  title: Переключить учебный трафик и вернуться на VPS
+  plannedOn: '2027-05-27'
+  estimateMinutes: 90
+  status: planned
+  type: experiment
+  description: Проведи пробное переключение. Оформи новую покупку в облаке, затем выполни контролируемый возврат
+    по своему плану. Используй только учебный трафик.
+  acceptanceCriteria: Измерены простой и время возврата. После возврата новая покупка видна на VPS, нет двойного
+    списания или повторного уменьшения остатка. Сравни фактические показатели с критериями и зафиксируй несоответствия.
+  primarySkill: SRE, Incident Management и Disaster Recovery
+  extraSkills:
+  - Репликация и восстановление данных
+  - Согласованность распределённых данных
+  - Observability и Distributed Tracing
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-133
+  title: Завершить облачный эксперимент и проверить расходы
+  plannedOn: '2027-05-29'
+  estimateMinutes: 60
+  status: planned
+  type: practice
+  description: После проверки возврата сохрани необходимые результаты. Удали созданные для эксперимента временные
+    ресурсы по проверенному списку. Не затрагивай VPS и общие ресурсы. Если лимит требует раннего завершения,
+    выполни сразу после опыта.
+  acceptanceCriteria: Сверь инвентарь у провайдера с Terraform. Отдельно проверь диски, снимки, адреса и балансировщики.
+    Для оставшихся ресурсов укажи стоимость, причину сохранения и срок удаления.
+  primarySkill: Infrastructure as Code — Terraform, Ansible
+  extraSkills:
+  - Kubernetes Administration
+  - Kubernetes Networking и Storage
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-134
+  title: Сравнить самостоятельный и управляемый кластеры
+  plannedOn: '2027-05-29'
+  estimateMinutes: 60
+  status: planned
+  type: review
+  description: На фактических данных сравни срок подготовки окружений, ручные операции, ограничения, расходы и
+    возможность возврата. Подготовь условия повторного создания стенда в июне.
+  acceptanceCriteria: Есть таблица для двух вариантов, разовые и регулярные расходы разделены. Указаны пробелы
+    в измерениях и вопросы к июньским нагрузочным испытаниям.
+  primarySkill: Kubernetes Administration
+  extraSkills:
+  - System Design
+  - Performance Testing и Capacity Planning
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-135
+  title: Защитить решение о миграции
+  plannedOn: '2027-05-30'
+  estimateMinutes: 60
+  status: planned
+  type: review
+  description: Подготовь ADR для заказчика. Предложи оставить VPS, переходить в облако или отложить решение. Опирайся
+    на замеры, а не на предпочтения по инструментам. Сверь остаточные начисления.
+  acceptanceCriteria: В репозитории есть решение, альтернатива, риски, результаты переноса и возврата, инструкция
+    воспроизведения. Назови условия пересмотра решения.
+  primarySkill: Архитектурная документация и ADR
+  extraSkills:
+  - System Design
+  - Infrastructure as Code — Terraform, Ansible
+  - SRE, Incident Management и Disaster Recovery
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+assessments:
+- assessedOn: '2027-05-02'
+  kind: question
+  cadence: adhoc
+  prompt: Какие три обязанности сохранятся у тебя после перехода в Managed Kubernetes? Докажи это на примере выбранного
+    сервиса.
+  outcome: ''
+  evidence: ''
+  taskKey: DEV-110
+  results: []
+- assessedOn: '2027-05-09'
+  kind: question
+  cadence: adhoc
+  prompt: Какие признаки в плане изменений заставят тебя остановить применение? Приведи пример из своего опыта.
+  outcome: ''
+  evidence: ''
+  taskKey: DEV-116
+  results: []
+- assessedOn: '2027-05-16'
+  kind: question
+  cadence: adhoc
+  prompt: Как отличить успешную синхронизацию манифестов от успешного бизнес-релиза? Покажи обе проверки.
+  outcome: ''
+  evidence: ''
+  taskKey: DEV-122
+  results: []
+- assessedOn: '2027-05-23'
+  kind: question
+  cadence: adhoc
+  prompt: По каким свидетельствам ты можешь разрешить перенос данных? Что осталось непроверенным после успешного
+    запуска приложения?
+  outcome: ''
+  evidence: ''
+  taskKey: DEV-129
+  results: []
+- assessedOn: '2027-05-27'
+  kind: experiment
+  cadence: monthly
+  prompt: Продемонстрируй судьбу заказа, созданного после переключения. Какими данными подтверждается корректность
+    возврата?
+  outcome: ''
+  evidence: ''
+  taskKey: DEV-132
+  results: []

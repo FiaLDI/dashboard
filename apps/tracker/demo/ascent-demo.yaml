@@ -1,0 +1,471 @@
+# Демо-данные из макета Ascent.html. Не учебная программа.
+# Команда seed:demo читает этот файл и пишет только в тестовую базу.
+demo: true
+plan:
+  startsOn: "2027-01-01"
+  endsOn: "2027-06-30"
+  timeZone: Europe/Moscow
+  startGrade: middle
+  targetGrade: middle_plus
+  totalBudgetMinutes: 10140
+months:
+  - year: 2027
+    month: 1
+    topic: "Модульный монолит и PostgreSQL"
+    budgetMinutes: 1560
+  - year: 2027
+    month: 2
+    topic: "Микросервисы и контракты"
+    budgetMinutes: 1560
+  - year: 2027
+    month: 3
+    topic: "Очереди и события"
+    budgetMinutes: 1950
+  - year: 2027
+    month: 4
+    topic: "Kubernetes и IaC"
+    budgetMinutes: 1560
+  - year: 2027
+    month: 5
+    topic: "Отказоустойчивость и SRE"
+    budgetMinutes: 1950
+  - year: 2027
+    month: 6
+    topic: "Нагрузка и защита архитектуры"
+    budgetMinutes: 1560
+skills:
+  - name: "Очереди и EDA"
+    startScore: 2
+    targetScore: 5
+    budgetMinutes: 2040
+  - name: "System Design"
+    startScore: 3
+    targetScore: 5
+    budgetMinutes: 1500
+  - name: "PostgreSQL"
+    startScore: 3
+    targetScore: 5
+    budgetMinutes: 1500
+  - name: "Распределённые системы"
+    startScore: 2
+    targetScore: 4
+    budgetMinutes: 1500
+  - name: "Инфраструктура"
+    startScore: 3
+    targetScore: 5
+    budgetMinutes: 1500
+  - name: "Observability"
+    startScore: 3
+    targetScore: 5
+    budgetMinutes: 1020
+  - name: "Производительность"
+    startScore: 1
+    targetScore: 4
+    budgetMinutes: 540
+  - name: "Документация"
+    startScore: 3
+    targetScore: 5
+    budgetMinutes: 540
+tasks:
+  - key: DEV-001
+    title: "Спроектировать границы модулей"
+    plannedOn: "2027-01-04"
+    estimateMinutes: 195
+    status: done
+    type: design
+    primarySkill: "System Design"
+    worklogs:
+      - workedOn: "2027-01-04"
+        minutes: 165
+  - key: DEV-002
+    title: "Составить схему каталога"
+    plannedOn: "2027-01-07"
+    estimateMinutes: 195
+    status: done
+    type: design
+    primarySkill: "PostgreSQL"
+    worklogs:
+      - workedOn: "2027-01-07"
+        minutes: 170
+    pullRequests:
+      - owner: demo
+        repo: engineering-growth
+        number: 1
+  - key: DEV-003
+    title: "Реализовать корзину"
+    plannedOn: "2027-01-10"
+    estimateMinutes: 195
+    status: done
+    type: practice
+    primarySkill: "System Design"
+    worklogs:
+      - workedOn: "2027-01-10"
+        minutes: 175
+    pullRequests:
+      - owner: demo
+        repo: engineering-growth
+        number: 2
+  - key: DEV-004
+    title: "Настроить транзакции"
+    plannedOn: "2027-01-13"
+    estimateMinutes: 195
+    status: done
+    type: practice
+    primarySkill: "Распределённые системы"
+    worklogs:
+      - workedOn: "2027-01-13"
+        minutes: 180
+  - key: DEV-005
+    title: "Проверить конкурентные резервы"
+    plannedOn: "2027-01-16"
+    estimateMinutes: 195
+    status: done
+    type: experiment
+    primarySkill: "Очереди и EDA"
+    worklogs:
+      - workedOn: "2027-01-16"
+        minutes: 185
+    pullRequests:
+      - owner: demo
+        repo: engineering-growth
+        number: 4
+  - key: DEV-006
+    title: "Сравнить планы запросов"
+    plannedOn: "2027-01-19"
+    estimateMinutes: 195
+    status: done
+    type: experiment
+    primarySkill: "Очереди и EDA"
+    worklogs:
+      - workedOn: "2027-01-19"
+        minutes: 190
+    pullRequests:
+      - owner: demo
+        repo: engineering-growth
+        number: 5
+  - key: DEV-007
+    title: "Замерить ожидание блокировок"
+    plannedOn: "2027-01-22"
+    estimateMinutes: 195
+    status: done
+    type: experiment
+    primarySkill: "Производительность"
+    worklogs:
+      - workedOn: "2027-01-22"
+        minutes: 195
+  - key: DEV-008
+    title: "Описать решение в ADR"
+    plannedOn: "2027-01-25"
+    estimateMinutes: 195
+    status: done
+    type: review
+    primarySkill: "Документация"
+    worklogs:
+      - workedOn: "2027-01-25"
+        minutes: 200
+    pullRequests:
+      - owner: demo
+        repo: engineering-growth
+        number: 7
+  - key: DEV-009
+    title: "Выделить сервис склада"
+    plannedOn: "2027-02-01"
+    estimateMinutes: 195
+    status: done
+    type: design
+    primarySkill: "System Design"
+    worklogs:
+      - workedOn: "2027-02-01"
+        minutes: 165
+  - key: DEV-010
+    title: "Разделить базы данных"
+    plannedOn: "2027-02-04"
+    estimateMinutes: 195
+    status: done
+    type: practice
+    primarySkill: "PostgreSQL"
+    worklogs:
+      - workedOn: "2027-02-04"
+        minutes: 170
+    pullRequests:
+      - owner: demo
+        repo: engineering-growth
+        number: 10
+  - key: DEV-011
+    title: "Описать API заказов"
+    plannedOn: "2027-02-07"
+    estimateMinutes: 195
+    status: done
+    type: design
+    primarySkill: "System Design"
+    worklogs:
+      - workedOn: "2027-02-07"
+        minutes: 175
+    pullRequests:
+      - owner: demo
+        repo: engineering-growth
+        number: 11
+  - key: DEV-012
+    title: "Смоделировать отказ оплаты"
+    plannedOn: "2027-02-10"
+    estimateMinutes: 195
+    status: done
+    type: experiment
+    primarySkill: "Распределённые системы"
+    worklogs:
+      - workedOn: "2027-02-10"
+        minutes: 180
+  - key: DEV-013
+    title: "Разобрать доставку событий"
+    plannedOn: "2027-02-13"
+    estimateMinutes: 195
+    status: done
+    type: theory
+    primarySkill: "Очереди и EDA"
+    worklogs:
+      - workedOn: "2027-02-13"
+        minutes: 185
+    pullRequests:
+      - owner: demo
+        repo: engineering-growth
+        number: 13
+  - key: DEV-014
+    title: "Подключить RabbitMQ"
+    plannedOn: "2027-02-16"
+    estimateMinutes: 195
+    status: done
+    type: practice
+    primarySkill: "Очереди и EDA"
+    worklogs:
+      - workedOn: "2027-02-16"
+        minutes: 190
+    pullRequests:
+      - owner: demo
+        repo: engineering-growth
+        number: 14
+  - key: DEV-015
+    title: "Проверить тайм-ауты"
+    plannedOn: "2027-02-19"
+    estimateMinutes: 195
+    status: done
+    type: experiment
+    primarySkill: "Производительность"
+    worklogs:
+      - workedOn: "2027-02-19"
+        minutes: 195
+  - key: DEV-016
+    title: "Подготовить диаграмму заказа"
+    plannedOn: "2027-02-22"
+    estimateMinutes: 195
+    status: done
+    type: design
+    primarySkill: "Документация"
+    worklogs:
+      - workedOn: "2027-02-22"
+        minutes: 200
+    pullRequests:
+      - owner: demo
+        repo: engineering-growth
+        number: 16
+  - key: DEV-017
+    title: "Настроить exchange и binding"
+    plannedOn: "2027-03-02"
+    estimateMinutes: 120
+    status: done
+    type: practice
+    primarySkill: "Очереди и EDA"
+    worklogs:
+      - workedOn: "2027-03-02"
+        minutes: 115
+    pullRequests:
+      - owner: demo
+        repo: engineering-growth
+        number: 18
+  - key: DEV-018
+    title: "Проверить повторную доставку"
+    plannedOn: "2027-03-04"
+    estimateMinutes: 120
+    status: done
+    type: experiment
+    primarySkill: "Очереди и EDA"
+    worklogs:
+      - workedOn: "2027-03-04"
+        minutes: 105
+  - key: DEV-019
+    title: "Описать события заказа"
+    plannedOn: "2027-03-06"
+    estimateMinutes: 150
+    status: done
+    type: design
+    primarySkill: "Документация"
+    worklogs:
+      - workedOn: "2027-03-06"
+        minutes: 145
+    pullRequests:
+      - owner: demo
+        repo: engineering-growth
+        number: 19
+  - key: DEV-020
+    title: "Разобрать publisher confirms"
+    plannedOn: "2027-03-08"
+    estimateMinutes: 60
+    status: done
+    type: theory
+    primarySkill: "Очереди и EDA"
+    worklogs:
+      - workedOn: "2027-03-08"
+        minutes: 50
+  - key: DEV-021
+    title: "Спроектировать таблицу outbox"
+    plannedOn: "2027-03-09"
+    estimateMinutes: 90
+    status: done
+    type: design
+    primarySkill: "PostgreSQL"
+    worklogs:
+      - workedOn: "2027-03-09"
+        minutes: 80
+    pullRequests:
+      - owner: demo
+        repo: engineering-growth
+        number: 21
+  - key: DEV-022
+    title: "Разобрать гарантии доставки"
+    plannedOn: "2027-03-10"
+    estimateMinutes: 30
+    status: done
+    type: theory
+    primarySkill: "Очереди и EDA"
+    worklogs:
+      - workedOn: "2027-03-10"
+        minutes: 30
+  - key: DEV-023
+    title: "Реализовать Transactional Outbox"
+    plannedOn: "2027-03-10"
+    estimateMinutes: 90
+    status: in_progress
+    type: practice
+    primarySkill: "Очереди и EDA"
+    worklogs:
+      - workedOn: "2027-03-10"
+        minutes: 35
+    pullRequests:
+      - owner: demo
+        repo: engineering-growth
+        number: 24
+  - key: DEV-024
+    title: "Проверить идемпотентность воркера"
+    plannedOn: "2027-03-10"
+    estimateMinutes: 45
+    status: planned
+    type: experiment
+    primarySkill: "Распределённые системы"
+  - key: DEV-025
+    title: "Зафиксировать решение в ADR"
+    plannedOn: "2027-03-10"
+    estimateMinutes: 15
+    status: planned
+    type: review
+    primarySkill: "Документация"
+  - key: DEV-026
+    title: "Настроить Retry и DLQ"
+    plannedOn: "2027-03-16"
+    estimateMinutes: 60
+    status: planned
+    type: practice
+    primarySkill: "Очереди и EDA"
+  - key: DEV-027
+    title: "Смоделировать сбой брокера"
+    plannedOn: "2027-03-13"
+    estimateMinutes: 60
+    status: planned
+    type: experiment
+    primarySkill: "Распределённые системы"
+  - key: DEV-028
+    title: "Разобрать результаты эксперимента"
+    plannedOn: "2027-03-21"
+    estimateMinutes: 60
+    status: planned
+    type: review
+    primarySkill: "Observability"
+  - key: DEV-029
+    title: "Реализовать Saga заказа"
+    plannedOn: "2027-03-18"
+    estimateMinutes: 120
+    status: planned
+    type: practice
+    primarySkill: "Распределённые системы"
+  - key: DEV-030
+    title: "Проверить компенсацию платежа"
+    plannedOn: "2027-03-25"
+    estimateMinutes: 120
+    status: planned
+    type: experiment
+    primarySkill: "Распределённые системы"
+  - key: DEV-031
+    title: "Настроить NetworkPolicy"
+    plannedOn: "2027-04-06"
+    estimateMinutes: 120
+    status: planned
+    type: practice
+    primarySkill: "Инфраструктура"
+  - key: DEV-032
+    title: "Установить Helm-чарт"
+    plannedOn: "2027-04-12"
+    estimateMinutes: 120
+    status: planned
+    type: practice
+    primarySkill: "Инфраструктура"
+  - key: DEV-033
+    title: "Измерить время восстановления"
+    plannedOn: "2027-05-04"
+    estimateMinutes: 120
+    status: planned
+    type: experiment
+    primarySkill: "Observability"
+  - key: DEV-034
+    title: "Настроить трассировку заказа"
+    plannedOn: "2027-05-13"
+    estimateMinutes: 120
+    status: planned
+    type: practice
+    primarySkill: "Observability"
+  - key: DEV-035
+    title: "Определить предел нагрузки"
+    plannedOn: "2027-06-05"
+    estimateMinutes: 120
+    status: planned
+    type: experiment
+    primarySkill: "Производительность"
+  - key: DEV-036
+    title: "Защитить архитектуру"
+    plannedOn: "2027-06-25"
+    estimateMinutes: 120
+    status: planned
+    type: review
+    primarySkill: "System Design"
+assessments:
+  - assessedOn: "2027-01-30"
+    kind: question
+    cadence: adhoc
+    prompt: "Конкурентный резерв последней позиции"
+    outcome: "Конкурентный резерв последней позиции"
+    results:
+      - skill: "PostgreSQL"
+        score: 4
+  - assessedOn: "2027-02-27"
+    kind: question
+    cadence: adhoc
+    prompt: "Защита границ сервисов"
+    outcome: "Защита границ сервисов"
+    results:
+      - skill: "System Design"
+        score: 4
+  - assessedOn: "2027-03-09"
+    kind: question
+    cadence: adhoc
+    prompt: "Демонстрация повторной доставки"
+    outcome: "Демонстрация повторной доставки"
+    results:
+      - skill: "Очереди и EDA"
+        score: 3

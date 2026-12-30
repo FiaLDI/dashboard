@@ -76,6 +76,7 @@ web_modules/
 
 # Next.js build output
 .next
+.next-e2e
 out
 
 # Nuxt.js build / generate output
@@ -130,6 +131,9 @@ dist
 
 # pnpm
 .pnpm-store
+
+# Husky
+.husky/_
 
 # yarn v3
 .pnp.*

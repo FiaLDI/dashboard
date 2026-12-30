@@ -1,0 +1,30 @@
+plan:
+  startsOn: "2027-01-01"
+  endsOn: "2027-06-30"
+  timeZone: Europe/Moscow
+  startGrade: middle
+  targetGrade: middle_plus
+  totalBudgetMinutes: 10140
+
+tasks:
+  - key: DEV-100
+    title: "Импорт без дублей"
+    plannedOn: "2027-03-12"
+    estimateMinutes: 40
+    status: planned
+    description: ""
+    acceptanceCriteria: ""
+    primarySkill: "PostgreSQL"
+    extraSkills: []
+    notes: ""
+    result: ""
+    worklogs:
+      - workedOn: "2027-03-12"
+        minutes: 10
+        comment: "импорт"
+    pullRequests:
+      - owner: e2e-owner
+        repo: e2e-repo
+        number: 100
+        url: ""
+        title: ""

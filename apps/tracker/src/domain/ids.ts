@@ -1,0 +1,9 @@
+export type PlanId = string;
+export type PlanDayId = string;
+export type TaskId = string;
+export type WorklogId = string;
+export type PullRequestId = string;
+export type SkillId = string;
+export type AssessmentId = string;
+export type AssessmentResultId = string;
+export type PlanMonthBudgetId = string;

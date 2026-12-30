@@ -1,0 +1,774 @@
+demo: false
+plan:
+  startsOn: '2027-01-01'
+  endsOn: '2027-06-30'
+  timeZone: Europe/Moscow
+  startGrade: middle
+  targetGrade: middle_plus
+  totalBudgetMinutes: 10140
+months:
+- year: 2027
+  month: 1
+  topic: Архитектура приложения и проектирование БД
+  budgetMinutes: 1560
+- year: 2027
+  month: 2
+  topic: Микросервисная архитектура
+  budgetMinutes: 1560
+- year: 2027
+  month: 3
+  topic: Очереди и распределённые системы
+  budgetMinutes: 1950
+- year: 2027
+  month: 4
+  topic: Собственная инфраструктура и Kubernetes
+  budgetMinutes: 1560
+- year: 2027
+  month: 5
+  topic: Отказоустойчивость, автоматизация и Observability
+  budgetMinutes: 1950
+- year: 2027
+  month: 6
+  topic: Масштабирование и System Design
+  budgetMinutes: 1560
+skills:
+- name: System Design
+  startScore: 3
+  targetScore: 5
+  budgetMinutes: 480
+- name: DDD и моделирование предметной области
+  startScore: 3
+  targetScore: 4
+  budgetMinutes: 300
+- name: Микросервисная архитектура
+  startScore: 3
+  targetScore: 5
+  budgetMinutes: 300
+- name: Архитектурная документация и ADR
+  startScore: 3
+  targetScore: 5
+  budgetMinutes: 180
+- name: Проектирование API и контрактов
+  startScore: 4
+  targetScore: 5
+  budgetMinutes: 240
+- name: Асинхронность и конкурентность
+  startScore: 3
+  targetScore: 5
+  budgetMinutes: 300
+- name: Интеграционное и контрактное тестирование
+  startScore: 3
+  targetScore: 4
+  budgetMinutes: 240
+- name: PostgreSQL и оптимизация запросов
+  startScore: 3
+  targetScore: 5
+  budgetMinutes: 360
+- name: Транзакции, MVCC и блокировки
+  startScore: 3
+  targetScore: 5
+  budgetMinutes: 360
+- name: Репликация и восстановление данных
+  startScore: 2
+  targetScore: 4
+  budgetMinutes: 300
+- name: Redis и стратегии кеширования
+  startScore: 3
+  targetScore: 4
+  budgetMinutes: 180
+- name: Согласованность распределённых данных
+  startScore: 2
+  targetScore: 4
+  budgetMinutes: 360
+- name: Распределённые транзакции и Saga
+  startScore: 1
+  targetScore: 4
+  budgetMinutes: 360
+- name: Transactional Outbox и Inbox
+  startScore: 1
+  targetScore: 4
+  budgetMinutes: 300
+- name: Паттерны отказоустойчивости
+  startScore: 3
+  targetScore: 5
+  budgetMinutes: 300
+- name: RabbitMQ
+  startScore: 2
+  targetScore: 5
+  budgetMinutes: 480
+- name: Event-Driven Architecture
+  startScore: 2
+  targetScore: 5
+  budgetMinutes: 300
+- name: Гарантии доставки и идемпотентность
+  startScore: 2
+  targetScore: 5
+  budgetMinutes: 300
+- name: Retry, DLQ и Backpressure
+  startScore: 2
+  targetScore: 4
+  budgetMinutes: 240
+- name: Linux Administration
+  startScore: 2
+  targetScore: 4
+  budgetMinutes: 300
+- name: Networking, VPN и Firewall
+  startScore: 2
+  targetScore: 4
+  budgetMinutes: 360
+- name: Управление доступом и безопасностью
+  startScore: 2
+  targetScore: 4
+  budgetMinutes: 240
+- name: Kubernetes Administration
+  startScore: 3
+  targetScore: 5
+  budgetMinutes: 540
+- name: Kubernetes Networking и Storage
+  startScore: 2
+  targetScore: 4
+  budgetMinutes: 360
+- name: Infrastructure as Code — Terraform, Ansible
+  startScore: 2
+  targetScore: 4
+  budgetMinutes: 420
+- name: CI/CD, Helm и GitOps
+  startScore: 3
+  targetScore: 5
+  budgetMinutes: 300
+- name: Автоматическое масштабирование — HPA, KEDA
+  startScore: 1
+  targetScore: 4
+  budgetMinutes: 300
+- name: Observability и Distributed Tracing
+  startScore: 3
+  targetScore: 5
+  budgetMinutes: 480
+- name: SRE, Incident Management и Disaster Recovery
+  startScore: 3
+  targetScore: 5
+  budgetMinutes: 480
+- name: Performance Testing и Capacity Planning
+  startScore: 1
+  targetScore: 4
+  budgetMinutes: 480
+tasks:
+- key: DEV-051
+  title: Разобрать путь сообщения на февральском стенде
+  plannedOn: '2027-03-02'
+  estimateMinutes: 60
+  status: planned
+  type: theory
+  description: Используй маркетплейс, RabbitMQ и Docker Compose из февраля. Проследи одно уведомление от приложения
+    до получателя. Найди фактические настройки брокера, влияющие на судьбу сообщения.
+  acceptanceCriteria: Сопоставь схему с работающим стендом. Отметь, что видят отправитель, брокер и получатель
+    при разрыве связи на разных этапах.
+  primarySkill: RabbitMQ
+  extraSkills:
+  - Гарантии доставки и идемпотентность
+  - Observability и Distributed Tracing
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-052
+  title: Определить границы асинхронной обработки
+  plannedOn: '2027-03-03'
+  estimateMinutes: 90
+  status: planned
+  type: design
+  description: Покупателю нужно быстро получить подтверждение принятия заказа и видеть его дальнейшее состояние.
+    Уведомления и аналитика должны подключаться независимо. Определи, какие операции оставишь синхронными. В марте
+    основной процесс реализуй без Temporal.
+  acceptanceCriteria: Подготовь диаграмму пути заказа. Различи принятие и завершение. Укажи измеримый ориентир
+    времени ответа, зависимости, владельцев событий и условия завершения.
+  primarySkill: Event-Driven Architecture
+  extraSkills:
+  - System Design
+  - Микросервисная архитектура
+  - Согласованность распределённых данных
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-053
+  title: Спроектировать топологию RabbitMQ
+  plannedOn: '2027-03-04'
+  estimateMinutes: 90
+  status: planned
+  type: design
+  description: Сравни две схемы обмена для обработки заказов, уведомлений и аналитики. Учитывай масштабирование
+    потребителей, независимость получателей и необходимость восстановления.
+  acceptanceCriteria: На схеме подписаны назначения объектов брокера, правила маршрутизации и поведение без получателя.
+    Зафиксируй причины выбора и издержки.
+  primarySkill: RabbitMQ
+  extraSkills:
+  - Event-Driven Architecture
+  - Архитектурная документация и ADR
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-054
+  title: Развернуть выбранную топологию
+  plannedOn: '2027-03-06'
+  estimateMinutes: 90
+  status: planned
+  type: practice
+  description: Реализуй свой вариант на локальном стенде. Подготовь команды для запуска, повторного создания окружения
+    и проверки маршрутов на тестовых данных.
+  acceptanceCriteria: На чистом стенде воспроизводится ожидаемая доставка для каждого сценария. Повторный запуск
+    ничего не дублирует. Разбери пример без подходящего получателя.
+  primarySkill: RabbitMQ
+  extraSkills:
+  - Event-Driven Architecture
+  - Интеграционное и контрактное тестирование
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-055
+  title: Подключить независимый сбор данных о покупках
+  plannedOn: '2027-03-06'
+  estimateMinutes: 60
+  status: planned
+  type: practice
+  description: Добавь к февральскому сценарию получателя для аналитики покупок. Проверь, как его подключение влияет
+    на основной процесс и уведомления.
+  acceptanceCriteria: Для контрольной покупки видны ожидаемые результаты у обоих получателей. Подключение аналитики
+    не потребовало менять бизнес-логику покупки. Приложи результаты при выключенной аналитике.
+  primarySkill: RabbitMQ
+  extraSkills:
+  - Event-Driven Architecture
+  - Интеграционное и контрактное тестирование
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-056
+  title: Сравнить поведение одного и нескольких потребителей
+  plannedOn: '2027-03-07'
+  estimateMinutes: 60
+  status: planned
+  type: experiment
+  description: Воспроизведи один набор сообщений при разном числе обработчиков. Сопоставь фактическое распределение
+    с прогнозом. Включи короткий самостоятельный разбор.
+  acceptanceCriteria: Запиши число доставок каждому получателю, время обработки и наблюдаемый порядок. Отдели
+    гарантии от случайных результатов одного запуска.
+  primarySkill: RabbitMQ
+  extraSkills:
+  - Гарантии доставки и идемпотентность
+  - Асинхронность и конкурентность
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-057
+  title: Зафиксировать контракты событий заказа
+  plannedOn: '2027-03-09'
+  estimateMinutes: 60
+  status: planned
+  type: design
+  description: Опиши информацию, необходимую покупателю, складу, уведомлениям и аналитике. Предусмотри изменение
+    формата при независимом выпуске сервисов.
+  acceptanceCriteria: Для каждого выбранного события есть пример, смысл, источник и получатели. Покажи совместимое
+    и несовместимое изменение и опиши проверку обоих.
+  primarySkill: Event-Driven Architecture
+  extraSkills:
+  - Проектирование API и контрактов
+  - Микросервисная архитектура
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-058
+  title: Проверить контракт на действующем получателе
+  plannedOn: '2027-03-10'
+  estimateMinutes: 30
+  status: planned
+  type: practice
+  description: Свяжи выбранный контракт с работающим кодом. Сравни чтение старого и нового примера одной версией
+    получателя.
+  acceptanceCriteria: Сохранены воспроизводимые примеры, результат и ожидаемая реакция на несовместимый формат.
+  primarySkill: Event-Driven Architecture
+  extraSkills:
+  - Проектирование API и контрактов
+  - Интеграционное и контрактное тестирование
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-059
+  title: Определить гарантии обработки операций
+  plannedOn: '2027-03-10'
+  estimateMinutes: 60
+  status: planned
+  type: theory
+  description: Исследуй различия между публикацией, доставкой, обработкой и наблюдаемым бизнес-эффектом. Разбери
+    повтор одной операции и две самостоятельные покупки.
+  acceptanceCriteria: Составь таблицу возможных потерь и повторов. Определи, по каким данным можно доказать количество
+    выполненных бизнес-действий.
+  primarySkill: Гарантии доставки и идемпотентность
+  extraSkills:
+  - RabbitMQ
+  - Согласованность распределённых данных
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-060
+  title: Обеспечить корректный повтор бизнес-операции
+  plannedOn: '2027-03-11'
+  estimateMinutes: 90
+  status: planned
+  type: practice
+  description: Выбери реальную операцию с наблюдаемым эффектом. Определи и реализуй правила обработки повторов,
+    включая конкурирующие попытки.
+  acceptanceCriteria: Одна и та же операция при повторе не даёт дополнительного эффекта. Две самостоятельные допустимые
+    операции с одинаковым содержимым выполняются обе.
+  primarySkill: Гарантии доставки и идемпотентность
+  extraSkills:
+  - Асинхронность и конкурентность
+  - Transactional Outbox и Inbox
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-061
+  title: Испытание 2. Остановить обработчик после изменения данных
+  plannedOn: '2027-03-13'
+  estimateMinutes: 60
+  status: planned
+  type: experiment
+  description: На локальном стенде прерви обработчик после сохранения бизнес-изменения, до подтверждения сообщения.
+    Возобнови работу.
+  acceptanceCriteria: Докажи момент остановки. Сравни число доставок и сохранённых эффектов. После восстановления
+    нет повторного эффекта или бесследно исчезнувшей операции.
+  primarySkill: Гарантии доставки и идемпотентность
+  extraSkills:
+  - RabbitMQ
+  - Transactional Outbox и Inbox
+  - Интеграционное и контрактное тестирование
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-062
+  title: Испытание 3. Доставить одну операцию 100 раз
+  plannedOn: '2027-03-13'
+  estimateMinutes: 30
+  status: planned
+  type: experiment
+  description: Воспроизведи 100 доставок одной бизнес-операции. Сравни с контрольной серией разных операций.
+  acceptanceCriteria: Подтверждены 100 доставок и один бизнес-эффект. Контрольные операции не потеряны. Сохрани
+    команду и фактические счётчики.
+  primarySkill: Гарантии доставки и идемпотентность
+  extraSkills:
+  - Асинхронность и конкурентность
+  - Интеграционное и контрактное тестирование
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-063
+  title: Разделить временные и постоянные ошибки
+  plannedOn: '2027-03-13'
+  estimateMinutes: 60
+  status: planned
+  type: practice
+  description: Определи правила повторов, условия прекращения попыток и путь ручного разбора. Реализуй сценарий
+    исследования и повторной обработки после исправления причины.
+  acceptanceCriteria: Для обоих классов ошибок видны история и итог. Постоянная ошибка не вызывает бесконечных
+    попыток. Оператор может найти и повторно обработать конкретную операцию.
+  primarySkill: Retry, DLQ и Backpressure
+  extraSkills:
+  - Паттерны отказоустойчивости
+  - RabbitMQ
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-064
+  title: Испытание 5. Отправить некорректное сообщение перед 1 000 корректными
+  plannedOn: '2027-03-14'
+  estimateMinutes: 60
+  status: planned
+  type: experiment
+  description: Отправь операцию, стабильно вызывающую ошибку, а следом тысячу корректных. После прогона устрани
+    причину и повтори проблемную операцию.
+  acceptanceCriteria: Все 1 000 корректных операций завершены. Неуспешная найдена, её причина установлена. После
+    исправления выполнена ровно одна требуемая операция. Включи разбор результата.
+  primarySkill: Retry, DLQ и Backpressure
+  extraSkills:
+  - Гарантии доставки и идемпотентность
+  - Observability и Distributed Tracing
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-065
+  title: Определить допустимые расхождения состояний
+  plannedOn: '2027-03-16'
+  estimateMinutes: 60
+  status: planned
+  type: design
+  description: Разбери, что могут одновременно видеть покупатель, склад и платёжный провайдер. Определи правила
+    при запоздалых событиях, допустимое время расхождения и способ выявления зависших заказов.
+  acceptanceCriteria: Опиши допустимые переходы, недопустимые состояния и критерий зависания. Реализуй минимальную
+    проверку применимости события в одном сценарии.
+  primarySkill: Согласованность распределённых данных
+  extraSkills:
+  - Event-Driven Architecture
+  - Распределённые транзакции и Saga
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-066
+  title: Испытание 4. Изменить порядок поступления событий
+  plannedOn: '2027-03-17'
+  estimateMinutes: 30
+  status: planned
+  type: experiment
+  description: Подай события одного заказа в ожидаемом и нарушенном порядке. Проверь случай, когда старое событие
+    приходит после завершения заказа.
+  acceptanceCriteria: Для обоих порядков есть прогноз и фактическое состояние. Завершённый заказ не возвращается
+    ошибочно в предыдущее состояние. Объясни реакцию на позднее событие.
+  primarySkill: Согласованность распределённых данных
+  extraSkills:
+  - Гарантии доставки и идемпотентность
+  - Интеграционное и контрактное тестирование
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-067
+  title: Исследовать разрывы между записью и отправкой
+  plannedOn: '2027-03-17'
+  estimateMinutes: 60
+  status: planned
+  type: theory
+  description: Изучи Transactional Outbox и Inbox. На своей схеме отметь моменты сбоя между записью данных, отправкой
+    и обработкой. Сравни варианты устранения рисков.
+  acceptanceCriteria: Сформулируй, какой риск покрывает каждый выбранный механизм и какой остаётся. Обоснуй решение
+    для своего приложения.
+  primarySkill: Transactional Outbox и Inbox
+  extraSkills:
+  - Транзакции, MVCC и блокировки
+  - Гарантии доставки и идемпотентность
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-068
+  title: Обеспечить сохранность принятого заказа до публикации
+  plannedOn: '2027-03-18'
+  estimateMinutes: 90
+  status: planned
+  type: practice
+  description: Реализуй выбранный механизм для одного сквозного сценария. Раздели принятие заказа и завершение
+    фоновой обработки.
+  acceptanceCriteria: Покупатель получает подтверждение принятия до завершения фоновой операции. После перезапуска
+    можно установить судьбу каждого принятого заказа. Непринятая покупка не запускает обработку.
+  primarySkill: Transactional Outbox и Inbox
+  extraSkills:
+  - Event-Driven Architecture
+  - Транзакции, MVCC и блокировки
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-069
+  title: Обеспечить восстановление обработки на стороне получателя
+  plannedOn: '2027-03-20'
+  estimateMinutes: 90
+  status: planned
+  type: practice
+  description: Доведи выбранный сценарий до результата. Проверь сбой до изменения данных и после него. Повтори
+    проверки из второй недели на новой реализации.
+  acceptanceCriteria: После восстановления нет потери принятой операции и дублирования её эффекта. Доступен повторяемый
+    тест на обе точки сбоя.
+  primarySkill: Transactional Outbox и Inbox
+  extraSkills:
+  - Гарантии доставки и идемпотентность
+  - Транзакции, MVCC и блокировки
+  - Интеграционное и контрактное тестирование
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-070
+  title: Сделать путь заказа наблюдаемым
+  plannedOn: '2027-03-20'
+  estimateMinutes: 60
+  status: planned
+  type: practice
+  description: Обеспечь возможность проследить одну покупку через границы сервисов и обнаружить зависание по своему
+    критерию.
+  acceptanceCriteria: По одному заказу восстанови хронологию, длительности и ошибки. По набору заказов выдели
+    незавершённые и просроченные. Покажи, что завершённый заказ доступен покупателю с актуальным статусом.
+  primarySkill: Observability и Distributed Tracing
+  extraSkills:
+  - Event-Driven Architecture
+  - Согласованность распределённых данных
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-071
+  title: Испытание 1. Отключить RabbitMQ на 10 минут
+  plannedOn: '2027-03-21'
+  estimateMinutes: 60
+  status: planned
+  type: experiment
+  description: Продолжай отправлять заказы во время десятиминутного отключения брокера. Сохрани ответы, восстанови
+    брокер и проследи все операции. Оставь время на разбор.
+  acceptanceCriteria: Есть хотя бы один принятый во время отказа заказ. Сопоставь каждый принятый заказ с его
+    итогом. Нет пропавших операций и повторных эффектов. Сравни время ответа с прогнозом.
+  primarySkill: Transactional Outbox и Inbox
+  extraSkills:
+  - Паттерны отказоустойчивости
+  - Observability и Distributed Tracing
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-072
+  title: Спроектировать завершение частично выполненного заказа
+  plannedOn: '2027-03-23'
+  estimateMinutes: 60
+  status: planned
+  type: design
+  description: Заказ содержит товары нескольких продавцов. Часть операций прошла, затем один участник окончательно
+    отказал. Выбери бизнес-политику, сравни способы координации и определи видимый покупателю результат.
+  acceptanceCriteria: Есть схема успешного и неуспешного хода процесса, обязанности участников, правила завершения
+    и действия при невозможности исправить ситуацию автоматически.
+  primarySkill: Распределённые транзакции и Saga
+  extraSkills:
+  - Согласованность распределённых данных
+  - Микросервисная архитектура
+  - Архитектурная документация и ADR
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-073
+  title: Реализовать сквозной асинхронный процесс покупки
+  plannedOn: '2027-03-24'
+  estimateMinutes: 90
+  status: planned
+  type: practice
+  description: Соедини созданные механизмы в единый путь заказа нескольких продавцов. Обеспечь получение статуса
+    без ожидания завершения всей обработки.
+  acceptanceCriteria: Пройди путь от принятия до результата. Сверь изменения заказа, оплаты, остатков, уведомлений
+    и аналитики. Сохрани результаты январских и февральских регрессионных проверок.
+  primarySkill: Распределённые транзакции и Saga
+  extraSkills:
+  - Event-Driven Architecture
+  - Transactional Outbox и Inbox
+  - Согласованность распределённых данных
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-074
+  title: Реализовать обработку частичных отказов
+  plannedOn: '2027-03-25'
+  estimateMinutes: 90
+  status: planned
+  type: practice
+  description: Примени выбранную политику при отказе одного участника. Учти повтор обработки и прерывание процесса
+    восстановления.
+  acceptanceCriteria: Неуспешная оплата не удерживает резерв бессрочно. Возобновление после прерывания не создаёт
+    лишних списаний или возвратов. Для каждого незавершённого случая определено следующее действие.
+  primarySkill: Распределённые транзакции и Saga
+  extraSkills:
+  - Гарантии доставки и идемпотентность
+  - Паттерны отказоустойчивости
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-075
+  title: Испытание 7. Прервать покупку у нескольких продавцов
+  plannedOn: '2027-03-27'
+  estimateMinutes: 60
+  status: planned
+  type: experiment
+  description: Воспроизведи отказ одного участника после успеха остальных. Сопоставь ожидаемое и фактическое состояние
+    каждого участника. Повтори опыт с прерыванием восстановления.
+  acceptanceCriteria: Покажи судьбу каждой позиции, резерва и платежа. Итог соответствует заранее выбранной политике,
+    покупатель видит объяснимый статус.
+  primarySkill: Распределённые транзакции и Saga
+  extraSkills:
+  - Согласованность распределённых данных
+  - Гарантии доставки и идемпотентность
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-076
+  title: Подготовить измерения для нагрузочного опыта
+  plannedOn: '2027-03-27'
+  estimateMinutes: 30
+  status: planned
+  type: practice
+  description: Подготовь локальную генерацию 10 000 сообщений за минуту. Ограничь суммарную производительность
+    потребителей до 50 сообщений в секунду и проверь параметры коротким прогоном.
+  acceptanceCriteria: Измеряются поступление, завершение, накопление, время и потребление ресурсов. Зафиксируй
+    конфигурацию и способ подтвердить фактическую скорость.
+  primarySkill: Observability и Distributed Tracing
+  extraSkills:
+  - Performance Testing и Capacity Planning
+  - Retry, DLQ и Backpressure
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-077
+  title: Спрогнозировать перегрузку и восстановление
+  plannedOn: '2027-03-27'
+  estimateMinutes: 60
+  status: planned
+  type: design
+  description: До большого прогона рассчитай ожидаемый пик необработанных сообщений и время устранения очереди
+    после прекращения публикации. Предложи способ управлять перегрузкой и обоснуй ограничения.
+  acceptanceCriteria: Сохрани расчёт с единицами и допущениями. Укажи измеримый признак восстановления и условие
+    вмешательства.
+  primarySkill: Retry, DLQ и Backpressure
+  extraSkills:
+  - Performance Testing и Capacity Planning
+  - RabbitMQ
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-078
+  title: Испытание 6. Отправить 10 000 сообщений за минуту
+  plannedOn: '2027-03-28'
+  estimateMinutes: 60
+  status: planned
+  type: experiment
+  description: Проведи подготовленный опыт при суммарной скорости потребителей 50 сообщений в секунду. Дождись
+    восстановления. Сравни показатели с прогнозом.
+  acceptanceCriteria: Отчёт содержит фактическую скорость, пик очереди, время восстановления, использование ресурсов
+    и число завершённых операций. Объясни отклонения и обоснуй стратегию управления перегрузкой.
+  primarySkill: Retry, DLQ и Backpressure
+  extraSkills:
+  - Performance Testing и Capacity Planning
+  - Observability и Distributed Tracing
+  - RabbitMQ
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-079
+  title: Испытание 8. Перезапустить весь локальный стенд
+  plannedOn: '2027-03-30'
+  estimateMinutes: 60
+  status: planned
+  type: experiment
+  description: На отдельном локальном учебном стенде останови все контейнеры во время обработки заказов, сохранив
+    постоянные данные. Запусти стенд и проверь восстановление. Не удаляй тома.
+  acceptanceCriteria: Сверь список принятых заказов до и после остановки. Раздели завершённые, продолжающиеся
+    и требующие вмешательства. Подтверди отсутствие потерь и повторных эффектов либо зафиксируй воспроизводимый
+    дефект.
+  primarySkill: Паттерны отказоустойчивости
+  extraSkills:
+  - Распределённые транзакции и Saga
+  - Transactional Outbox и Inbox
+  - Observability и Distributed Tracing
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-080
+  title: Подготовить доказательства к защите квартала
+  plannedOn: '2027-03-31'
+  estimateMinutes: 30
+  status: planned
+  type: review
+  description: Актуализируй архитектурную документацию и сведи восемь испытаний в один отчёт. Отрази, как менялись
+    гарантии от локальной транзакции в январе до распределённой покупки в марте.
+  acceptanceCriteria: Для каждого опыта укажи прогноз, факт, ссылку на доказательства и открытые риски. Отметь
+    нерешённые дефекты и требования к апрельскому стенду.
+  primarySkill: Согласованность распределённых данных
+  extraSkills:
+  - Архитектурная документация и ADR
+  - Транзакции, MVCC и блокировки
+  - System Design
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+- key: DEV-081
+  title: Пройти квартальное техническое интервью
+  plannedOn: '2027-03-31'
+  estimateMinutes: 60
+  status: planned
+  type: review
+  description: Проведи защиту проекта с интервьюером без заранее известных вопросов и AI-подсказок при ответах.
+    Используй собственные схемы и результаты опытов. Выдели время на обратную связь.
+  acceptanceCriteria: По итогам интервью запиши подтверждённые компетенции, основания оценок и темы для повторной
+    проверки. Выставляй оценки только по фактически проверенным навыкам.
+  primarySkill: Распределённые транзакции и Saga
+  extraSkills:
+  - System Design
+  - DDD и моделирование предметной области
+  - Микросервисная архитектура
+  - PostgreSQL и оптимизация запросов
+  - Транзакции, MVCC и блокировки
+  - Согласованность распределённых данных
+  - Паттерны отказоустойчивости
+  - RabbitMQ
+  - Event-Driven Architecture
+  notes: ''
+  result: ''
+  worklogs: []
+  pullRequests: []
+assessments:
+- assessedOn: '2027-03-07'
+  kind: question
+  cadence: adhoc
+  prompt: По результатам опыта объясни, что изменилось для разных получателей при добавлении обработчика.
+  outcome: ''
+  evidence: ''
+  taskKey: DEV-056
+  results: []
+- assessedOn: '2027-03-14'
+  kind: question
+  cadence: adhoc
+  prompt: По каким наблюдениям ты отличаешь задержку обработки от окончательного отказа? Покажи доказательства
+    на этом прогоне.
+  outcome: ''
+  evidence: ''
+  taskKey: DEV-064
+  results: []
+- assessedOn: '2027-03-21'
+  kind: question
+  cadence: adhoc
+  prompt: Какие обязательства взяла система, подтвердив заказ при выключенном брокере? Какие данные подтверждают
+    их выполнение?
+  outcome: ''
+  evidence: ''
+  taskKey: DEV-071
+  results: []
+- assessedOn: '2027-03-28'
+  kind: experiment
+  cadence: monthly
+  prompt: Покажи прогноз и замеры при перегрузке. Как определить, справится ли текущая конфигурация с повторным
+    всплеском?
+  outcome: ''
+  evidence: ''
+  taskKey: DEV-078
+  results: []
+- assessedOn: '2027-03-31'
+  kind: question
+  cadence: quarterly
+  prompt: Интервьюер выбирает новые ситуации по проекту за январь–март. Охват — System Design, DDD, PostgreSQL,
+    микросервисы, RabbitMQ, распределённые системы, надёжность и обоснование архитектурных решений. Конкретные
+    вопросы задаются на встрече.
+  outcome: ''
+  evidence: ''
+  taskKey: DEV-081
+  results: []

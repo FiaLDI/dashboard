@@ -1,0 +1,24 @@
+name: ascent-dashboard
+
+services:
+  postgres:
+    image: postgres:18
+    container_name: ascent-dashboard-postgres
+    restart: unless-stopped
+    ports:
+      - "55432:5432"
+    environment:
+      POSTGRES_USER: ascent
+      POSTGRES_PASSWORD: ascent
+      POSTGRES_DB: ascent
+    volumes:
+      - ascent_dashboard_pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ascent -d ascent"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  ascent_dashboard_pgdata:
+    name: ascent_dashboard_pgdata

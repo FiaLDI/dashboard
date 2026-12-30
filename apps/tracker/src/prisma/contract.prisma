@@ -1,0 +1,231 @@
+// use prisma-8
+
+capabilities {
+  +postgres18
+  +postgresDriver
+}
+
+enum Grade {
+  @@type("pg/text@1")
+  junior = "junior"
+  juniorPlus = "junior_plus"
+  middleMinus = "middle_minus"
+  middle = "middle"
+  middlePlus = "middle_plus"
+  senior = "senior"
+  staff = "staff"
+}
+
+enum TaskStatus {
+  @@type("pg/text@1")
+  planned = "planned"
+  inProgress = "in_progress"
+  done = "done"
+}
+
+enum TaskType {
+  @@type("pg/text@1")
+  theory = "theory"
+  practice = "practice"
+  design = "design"
+  experiment = "experiment"
+  review = "review"
+}
+
+enum AssessmentKind {
+  @@type("pg/text@1")
+  question = "question"
+  experiment = "experiment"
+}
+
+enum AssessmentCadence {
+  @@type("pg/text@1")
+  monthly = "monthly"
+  quarterly = "quarterly"
+  adhoc = "adhoc"
+}
+
+enum PullRequestLinkSource {
+  @@type("pg/text@1")
+  manual = "manual"
+  github = "github"
+}
+
+enum PullRequestGithubState {
+  @@type("pg/text@1")
+  open = "open"
+  closed = "closed"
+  merged = "merged"
+}
+
+model Plan {
+  id                  Uuid     @id @onCreate(uuid(7))
+  startsOn            Date
+  endsOn              Date
+  timeZone            String   @default("Europe/Moscow")
+  startGrade          Grade
+  targetGrade         Grade
+  totalBudgetMinutes  Int
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @default(now()) @onUpdate(now())
+  days                PlanDay[]
+  skills              Skill[]
+  monthBudgets        PlanMonthBudget[]
+
+  @@check(expression: sql`"startsOn" <= "endsOn"`, name: "plan_period_order")
+  @@check(expression: sql`"totalBudgetMinutes" >= 0`, name: "plan_budget_non_negative")
+  @@map("plan")
+}
+
+model PlanMonthBudget {
+  id             Uuid @id @onCreate(uuid(7))
+  planId         Uuid
+  plan           Plan @relation(fields: [planId], references: [id], onDelete: Cascade)
+  year           Int
+  month          Int
+  topic          String   @default("")
+  budgetMinutes  Int
+
+  @@unique([planId, year, month])
+  @@check(expression: sql`month >= 1 AND month <= 12`, name: "plan_month_budget_month_range")
+  @@check(expression: sql`"budgetMinutes" >= 0`, name: "plan_month_budget_non_negative")
+  @@map("plan_month_budget")
+}
+
+model PlanDay {
+  id     Uuid @id @onCreate(uuid(7))
+  planId Uuid
+  plan   Plan @relation(fields: [planId], references: [id], onDelete: Cascade)
+  date   Date
+  tasks  Task[]
+
+  @@unique([planId, date])
+  @@map("plan_day")
+}
+
+model Skill {
+  id             Uuid @id @onCreate(uuid(7))
+  planId         Uuid
+  plan           Plan @relation(fields: [planId], references: [id], onDelete: Cascade)
+  name           String
+  startScore     Int
+  targetScore    Int
+  budgetMinutes  Int
+  primaryTasks   Task[]            @relation("TaskPrimarySkill")
+  extraTags      TaskSkill[]
+  results        AssessmentResult[]
+
+  @@unique([planId, name])
+  @@check(expression: sql`"startScore" >= 1 AND "startScore" <= 7`, name: "skill_start_score_range")
+  @@check(expression: sql`"targetScore" >= 1 AND "targetScore" <= 7`, name: "skill_target_score_range")
+  @@check(expression: sql`"budgetMinutes" >= 0`, name: "skill_budget_non_negative")
+  @@map("skill")
+}
+
+model TaskKeyCounter {
+  id         String @id
+  nextValue  Int
+
+  @@check(expression: sql`"nextValue" >= 1`, name: "task_key_counter_positive")
+  @@map("task_key_counter")
+}
+
+model Task {
+  id                   Uuid       @id @onCreate(uuid(7))
+  planDayId            Uuid
+  planDay              PlanDay    @relation(fields: [planDayId], references: [id], onDelete: Restrict)
+  key                  String     @unique
+  title                String
+  description          String     @default("")
+  acceptanceCriteria   String     @default("")
+  status               TaskStatus @default(planned)
+  type                 TaskType   @default(practice)
+  estimateMinutes      Int
+  primarySkillId       Uuid?
+  primarySkill         Skill?     @relation("TaskPrimarySkill", fields: [primarySkillId], references: [id], onDelete: Restrict)
+  notes                String     @default("")
+  result               String     @default("")
+  createdAt            DateTime   @default(now())
+  updatedAt            DateTime   @default(now()) @onUpdate(now())
+  extraSkills          TaskSkill[]
+  worklogs             Worklog[]
+  pullRequests         PullRequest[]
+  assessments          Assessment[]
+
+  @@check(expression: sql`"estimateMinutes" > 0`, name: "task_estimate_positive")
+  @@check(expression: sql`key ~ '^DEV-[0-9]+$'`, name: "task_key_format")
+  @@map("task")
+}
+
+model TaskSkill {
+  taskId  Uuid
+  skillId Uuid
+  task    Task  @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  skill   Skill @relation(fields: [skillId], references: [id], onDelete: Restrict)
+
+  @@id([taskId, skillId])
+  @@map("task_skill")
+}
+
+model Worklog {
+  id         Uuid     @id @onCreate(uuid(7))
+  taskId     Uuid
+  task       Task     @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  workedOn   Date
+  minutes    Int
+  comment    String   @default("")
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @default(now()) @onUpdate(now())
+
+  @@check(expression: sql`minutes > 0`, name: "worklog_minutes_positive")
+  @@map("worklog")
+}
+
+model PullRequest {
+  id         Uuid     @id @onCreate(uuid(7))
+  taskId     Uuid
+  task       Task     @relation(fields: [taskId], references: [id], onDelete: Restrict)
+  owner      String
+  repo       String
+  number     Int
+  url        String?
+  title      String?
+  linkSource PullRequestLinkSource @default(manual)
+  githubState PullRequestGithubState?
+  headRef    String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @default(now()) @onUpdate(now())
+
+  @@unique([owner, repo, number])
+  @@check(expression: sql`number > 0`, name: "pull_request_number_positive")
+  @@map("pull_request")
+}
+
+model Assessment {
+  id          Uuid           @id @onCreate(uuid(7))
+  assessedOn  Date
+  kind        AssessmentKind
+  cadence     AssessmentCadence @default(adhoc)
+  prompt      String
+  outcome     String         @default("")
+  evidence    String         @default("")
+  taskId      Uuid?
+  task        Task?          @relation(fields: [taskId], references: [id], onDelete: Restrict)
+  createdAt   DateTime       @default(now())
+  results     AssessmentResult[]
+
+  @@map("assessment")
+}
+
+model AssessmentResult {
+  id            Uuid       @id @onCreate(uuid(7))
+  assessmentId  Uuid
+  assessment    Assessment @relation(fields: [assessmentId], references: [id], onDelete: Cascade)
+  skillId       Uuid
+  skill         Skill      @relation(fields: [skillId], references: [id], onDelete: Restrict)
+  score         Int
+
+  @@unique([assessmentId, skillId])
+  @@check(expression: sql`score >= 1 AND score <= 7`, name: "assessment_result_score_range")
+  @@map("assessment_result")
+}

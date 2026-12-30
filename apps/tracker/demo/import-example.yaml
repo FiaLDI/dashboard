@@ -1,0 +1,66 @@
+# Каркас полей YAML. Это не учебная программа и не набор задач курса.
+# Подставьте свои формулировки. Пустые списки допустимы.
+
+plan:
+  startsOn: "2027-01-01"
+  endsOn: "2027-06-30"
+  timeZone: Europe/Moscow
+  startGrade: middle
+  targetGrade: middle_plus
+  totalBudgetMinutes: 10140
+
+months:
+  - year: 2027
+    month: 1
+    topic: ""
+    budgetMinutes: 1560
+
+skills:
+  - name: "PostgreSQL"
+    startScore: 3
+    targetScore: 5
+    budgetMinutes: 1500
+
+tasks:
+  - key: DEV-001
+    title: "Пример поля title"
+    plannedOn: "2027-01-04"
+    estimateMinutes: 90
+    status: planned
+    type: practice
+    description: ""
+    acceptanceCriteria: ""
+    primarySkill: "PostgreSQL"
+    extraSkills: []
+    notes: ""
+    result: ""
+    worklogs:
+      - workedOn: "2027-01-04"
+        minutes: 35
+        comment: ""
+    pullRequests:
+      - owner: example-owner
+        repo: example-repo
+        number: 1
+        url: ""
+        title: ""
+
+assessments:
+  - assessedOn: "2027-01-30"
+    kind: question
+    cadence: adhoc
+    prompt: "Пример поля prompt"
+    outcome: ""
+    evidence: ""
+    taskKey: DEV-001
+    results:
+      - skill: "PostgreSQL"
+        score: 3
+  - assessedOn: "2027-02-27"
+    kind: question
+    cadence: monthly
+    prompt: "Пример поля prompt"
+    outcome: ""
+    evidence: ""
+    taskKey: DEV-001
+    results: []

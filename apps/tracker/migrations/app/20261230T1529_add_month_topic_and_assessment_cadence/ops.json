@@ -1,0 +1,189 @@
+[
+  {
+    "id": "column.public.assessment.cadence",
+    "label": "Add column \"cadence\" to \"assessment\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "cadence",
+        "table": "assessment"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"cadence\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "assessment",
+          "cadence"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"cadence\" on \"assessment\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"cadence\"",
+        "sql": "ALTER TABLE \"public\".\"assessment\" ADD COLUMN \"cadence\" text DEFAULT 'adhoc' NOT NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"cadence\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "assessment",
+          "cadence"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"cadence\" on \"assessment\""
+        }
+      },
+      {
+        "description": "verify column \"cadence\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "assessment",
+          "cadence",
+          "text"
+        ]
+      },
+      {
+        "description": "verify column \"cadence\" is NOT NULL",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "assessment",
+          "cadence",
+          "NO"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.plan_month_budget.topic",
+    "label": "Add column \"topic\" to \"plan_month_budget\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "topic",
+        "table": "plan_month_budget"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"topic\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "plan_month_budget",
+          "topic"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"topic\" on \"plan_month_budget\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"topic\"",
+        "sql": "ALTER TABLE \"public\".\"plan_month_budget\" ADD COLUMN \"topic\" text DEFAULT '' NOT NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"topic\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "plan_month_budget",
+          "topic"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"topic\" on \"plan_month_budget\""
+        }
+      },
+      {
+        "description": "verify column \"topic\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "plan_month_budget",
+          "topic",
+          "text"
+        ]
+      },
+      {
+        "description": "verify column \"topic\" is NOT NULL",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "plan_month_budget",
+          "topic",
+          "NO"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "checkConstraint.assessment.assessment_cadence_check_7a1a648d",
+    "label": "Add check constraint \"assessment_cadence_check_7a1a648d\" on \"assessment\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "checkConstraint",
+        "name": "assessment_cadence_check_7a1a648d",
+        "table": "assessment"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"assessment_cadence_check_7a1a648d\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "assessment_cadence_check_7a1a648d",
+          "public",
+          "\"public\".\"assessment\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"assessment_cadence_check_7a1a648d\" on \"assessment\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add check constraint \"assessment_cadence_check_7a1a648d\"",
+        "sql": "ALTER TABLE \"public\".\"assessment\" ADD CONSTRAINT \"assessment_cadence_check_7a1a648d\" CHECK (\"cadence\" IN ('monthly', 'quarterly', 'adhoc'))"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify check constraint \"assessment_cadence_check_7a1a648d\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4)) AS \"result\"",
+        "params": [
+          "assessment_cadence_check_7a1a648d",
+          "public",
+          "\"public\".\"assessment\"",
+          "c"
+        ]
+      }
+    ]
+  }
+]
